@@ -4,7 +4,21 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="caf087f3-c142-4542-a0b7-2f3afe01ed27" name="Changes" comment="" />
+    <list default="true" id="caf087f3-c142-4542-a0b7-2f3afe01ed27" name="Changes" comment="BaseEntity and Test Controller">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/Call.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/Category.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/File.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/Language.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/Rating.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/Theme.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/TranslatorProfile.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/UserProfile.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/Withdrawal.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/UserService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/UserServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/User.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -20,23 +34,11 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="entity_classes_impl" />
+        <entry key="$PROJECT_DIR$" value="dev" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory">{
-  &quot;lastFilter&quot;: {
-    &quot;state&quot;: &quot;OPEN&quot;,
-    &quot;assignee&quot;: &quot;rhensonsantoyo-code&quot;
-  }
-}</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/Habsida-Projects/morago_backend_nov7.git&quot;,
-    &quot;accountId&quot;: &quot;dc5733c2-d499-4aed-ad8e-de3eb4e27eb4&quot;
-  }
-}</component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -44,16 +46,10 @@
       </MavenGeneralSettings>
     </option>
   </component>
-  <component name="ProjectCodeStyleSettingsMigration">
-    <option name="version" value="2" />
-  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7
 }</component>
   <component name="ProjectId" id="35ghNGJzFpfpkO5QaH7DWdMjpr6" />
-  <component name="ProjectLevelVcsManager">
-    <ConfirmationsSetting value="2" id="Add" />
-  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -68,10 +64,9 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "Spring Boot.SpringbootApplication.executor": "Run",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "dev",
+    "git-widget-placeholder": "entity__classes__impl",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/lyuda/Downloads/morago_backend_nov7-dev/morago_backend_nov7",
@@ -90,6 +85,17 @@
   }
 }]]></component>
   <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="morago_backend_nov7" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="morago_backend_nov7" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
     <configuration name="SpringbootApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="springboot" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.spring.springboot.SpringbootApplication" />
@@ -115,6 +121,7 @@
       <updated>1763537579468</updated>
       <workItem from="1763537580872" duration="1684000" />
       <workItem from="1763540511934" duration="1933000" />
+      <workItem from="1764042063472" duration="5538000" />
     </task>
     <task id="LOCAL-00001" summary="MySQL and JPA config">
       <option name="closed" value="true" />
@@ -124,45 +131,26 @@
       <option name="project" value="LOCAL" />
       <updated>1763540322717</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="BaseEntity and Test Controller">
+      <option name="closed" value="true" />
+      <created>1763542850277</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1763542850277</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
-    <option name="RECENT_FILTERS">
-      <map>
-        <entry key="User">
-          <value>
-            <list>
-              <RecentGroup>
-                <option name="FILTER_VALUES">
-                  <option value="*" />
-                </option>
-              </RecentGroup>
-            </list>
-          </value>
-        </entry>
-      </map>
-    </option>
     <option name="TAB_STATES">
       <map>
         <entry key="MAIN">
           <value>
-            <State>
-              <option name="FILTERS">
-                <map>
-                  <entry key="branch">
-                    <value>
-                      <list>
-                        <option value="HEAD" />
-                      </list>
-                    </value>
-                  </entry>
-                </map>
-              </option>
-            </State>
+            <State />
           </value>
         </entry>
       </map>
@@ -170,6 +158,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="MySQL and JPA config" />
-    <option name="LAST_COMMIT_MESSAGE" value="MySQL and JPA config" />
+    <MESSAGE value="BaseEntity and Test Controller" />
+    <option name="LAST_COMMIT_MESSAGE" value="BaseEntity and Test Controller" />
   </component>
 </project>
