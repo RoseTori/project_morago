@@ -1,4 +1,7 @@
 package com.spring.springboot.services;
 
-public class UserService {
+import com.spring.springboot.models.User;
+
+public interface UserService {
+    User createUser(User user);
 }
