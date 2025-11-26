@@ -3,6 +3,8 @@ package com.spring.springboot.models;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
+
 @Entity
 @Getter
 @Setter
@@ -22,7 +24,7 @@ public class Withdrawal extends BaseEntity {
     @Column(name = "name_of_bank")
     private String nameOfBank;
     @Column(precision = 10, scale = 2)
-    private Double sum;
+    private BigDecimal sum;
     private String status;
 
     @ManyToOne

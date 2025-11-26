@@ -3,6 +3,8 @@ package com.spring.springboot.models;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
+
 @Entity
 @Getter
 @Setter
@@ -18,7 +20,7 @@ public class Call extends BaseEntity {
     private Integer duration;
     private Boolean status;
     @Column(precision = 10, scale = 2)
-    private Double sum;
+    private BigDecimal sum;
     @Column(name = "translator_has_rated")
     private Boolean translatorHasRated;
     @Column(name = "user_has_rated")

@@ -3,6 +3,8 @@ package com.spring.springboot.models;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
+
 @Entity
 @Getter
 @Setter
@@ -19,9 +21,9 @@ public class Theme extends BaseEntity {
     @Column(name = "korean_title")
     private String koreanTitle;
     @Column(precision = 10, scale = 2)
-    private Double price;
+    private BigDecimal price;
     @Column(name = "night_price", precision = 10, scale = 2)
-    private Double nightPrice;
+    private BigDecimal nightPrice;
     private String description;
     @Column(name = "is_popular")
     private Boolean isPopular;
