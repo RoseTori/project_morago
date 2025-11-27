@@ -1,16 +1,17 @@
-package com.spring.springboot.mappers;
+package com.spring.springboot.mappers.impl;
 
 import com.spring.springboot.dto.UserResponeDTO;
+import com.spring.springboot.mappers.Mapper;
 import com.spring.springboot.models.User;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Component;
 
 @Component
-public class UserMapperImpl implements Mapper<User, UserResponeDTO> {
+public class UserResponseMapperImpl implements Mapper<User, UserResponeDTO> {
 
     private ModelMapper modelMapper;
 
-    public UserMapperImpl(ModelMapper modelMapper) {
+    public UserResponseMapperImpl(ModelMapper modelMapper) {
         this.modelMapper = modelMapper;
     }
 

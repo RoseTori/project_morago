@@ -4,6 +4,7 @@ package com.spring.springboot.models;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.awt.*;
 import java.math.BigInteger;
 
 @Entity
@@ -31,7 +32,19 @@ public class User extends BaseEntity{
     private Boolean isActive;
     @Column(name = "is_debtor")
     private Boolean isDebtor;
-    private BigInteger imageId;
+
+
+    @ManyToOne
+    @JoinColumn(name = "image_id")
+    private File image;
+
+    @OneToOne
+    @JoinColumn(name = "translator_profile_id")
+    private TranslatorProfile translatorProfile;
+
+    @OneToOne
+    @JoinColumn(name = "user_profile_id")
+    private UserProfile userProfile;
 
 
 }
