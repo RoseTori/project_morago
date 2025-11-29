@@ -4,20 +4,24 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="caf087f3-c142-4542-a0b7-2f3afe01ed27" name="Changes" comment="Added controller for User entity">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/dto/TranslatorProfileRequestDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/dto/TranslatorProfileRequestUpdateDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/dto/TranslatorProfileResponseDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/mappers/impl/TranslatorProfileRequestImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/mappers/impl/TranslatorProfileRequestUpdateImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/mappers/impl/TranslatorProfileResponseImpl.java" afterDir="false" />
+    <list default="true" id="caf087f3-c142-4542-a0b7-2f3afe01ed27" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/UserProfleController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/dto/UserProfileRequestDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/dto/UserProfileRequestUpdateDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/dto/UserProfileResponseDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/mappers/impl/UserProfileRequestDTOImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/mappers/impl/UserProfileRequestUpdateImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/mappers/impl/UserProfileResponseImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/repositories/UserProfileRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/UserProfileService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/UserProfileServiceImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/TranslatorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/TranslatorProfileController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/dto/TranslatorDTO.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/mappers/UpdateResponseMapper.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/repositories/TranslatorRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/repositories/TranslatorProfileRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/TranslatorService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/TranslatorProfileService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/TranslatorServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/TranslatorProfileServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/TranslatorProfileController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/TranslatorProfileController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/TranslatorProfile.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/TranslatorProfile.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/UserServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/UserServiceImpl.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,7 +39,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="dev" />
+        <entry key="$PROJECT_DIR$" value="test" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -51,6 +55,9 @@
   &quot;associatedIndex&quot;: 7
 }</component>
   <component name="ProjectId" id="35ghNGJzFpfpkO5QaH7DWdMjpr6" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -126,6 +133,7 @@
       <workItem from="1764143728972" duration="8315000" />
       <workItem from="1764225484429" duration="14762000" />
       <workItem from="1764298750102" duration="3760000" />
+      <workItem from="1764389210550" duration="2821000" />
     </task>
     <task id="LOCAL-00001" summary="MySQL and JPA config">
       <option name="closed" value="true" />

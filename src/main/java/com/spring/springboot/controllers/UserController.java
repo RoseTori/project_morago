@@ -53,7 +53,7 @@ public class UserController {
                 .collect(Collectors.toList());
     }
 
-    @GetMapping(path = "/read/{id}")
+    @GetMapping(path = "/{id}")
     public ResponseEntity<UserResponeDTO> readUser(@PathVariable("id") Long id) {
         Optional<User> foundUser = userService.findOne(id);
         return foundUser.map(User -> {
@@ -62,7 +62,7 @@ public class UserController {
         }).orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
 
     }
-    @PutMapping(path = "/update/{id}")
+    @PutMapping(path = "/{id}")
     public ResponseEntity<UserResponeDTO> fullUpdateUser(@PathVariable("id") Long id, @RequestBody UserRequestUpdateDTO userDTO) {
 
         if(!userService.isExists(id)) {

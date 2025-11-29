@@ -1,5 +1,6 @@
 package com.spring.springboot.services;
 
+import com.spring.springboot.models.TranslatorProfile;
 import com.spring.springboot.models.User;
 
 import java.util.List;
@@ -14,6 +15,7 @@ public interface UserService {
 
     boolean isExists(Long id);
 
-
     void delete(Long id);
+
+    User linkTranslatorProfile(Long userId, TranslatorProfile profile);
 }

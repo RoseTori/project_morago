@@ -38,7 +38,7 @@ public class User extends BaseEntity{
     @JoinColumn(name = "image_id")
     private File image;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @JoinColumn(name = "translator_profile_id")
     private TranslatorProfile translatorProfile;
 

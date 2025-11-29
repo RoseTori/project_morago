@@ -14,7 +14,6 @@ public class TranslatorProfile extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     @Column(name = "date_of_birth", length = 50)
     private String dateOfBirth;
     private String email;
