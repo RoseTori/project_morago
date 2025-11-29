@@ -1,36 +1,62 @@
 package com.spring.springboot.models;
 
+
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.GrantedAuthority;
 
+import java.awt.*;
+import java.math.BigInteger;
+import java.util.Arrays;
 import java.util.Collection;
-import java.util.List;
 
 @Entity
-@Table(name = "users")
 @Getter
 @Setter
-@NoArgsConstructor
 @AllArgsConstructor
+@NoArgsConstructor
 @Builder
+@Table(name = "users")
 public class User extends BaseEntity implements UserDetails {
-
-    @Column(nullable = false, unique = true)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
     private String email;
-
-    @Column(nullable = false)
+    private String phone;
     private String password;
+    @Column(name = "first_name", length = 200)
+    private String firstName;
+    @Column(name = "last_name", length = 200)
+    private String lastName;
+    private Double balance;
+    private Double ratings;
+    @Column(name = "total_ratings")
+    private Integer totalRatings;
+    @Column(name = "is_active")
+    private Boolean isActive;
+    @Column(name = "is_debtor")
+    private Boolean isDebtor;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
     private Role role;
+
+    @ManyToOne
+    @JoinColumn(name = "image_id")
+    private File image;
+
+    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @JoinColumn(name = "translator_profile_id")
+    private TranslatorProfile translatorProfile;
+
+    @OneToOne
+    @JoinColumn(name = "user_profile_id")
+    private UserProfile userProfile;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority("ROLE_" + role.name()));
+        return Arrays.asList(new SimpleGrantedAuthority("ROLE_" + role.name()));
     }
 
     @Override
@@ -55,6 +81,7 @@ public class User extends BaseEntity implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return true;
+        return isActive != null ? isActive : true; // Assuming isActive handles enabled state
     }
 }
+

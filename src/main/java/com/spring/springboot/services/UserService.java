@@ -1,45 +1,21 @@
 package com.spring.springboot.services;
 
-import com.spring.springboot.models.Role;
+import com.spring.springboot.models.TranslatorProfile;
 import com.spring.springboot.models.User;
-import com.spring.springboot.repositories.UserRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
-@Service
-@RequiredArgsConstructor
-public class UserService {
+public interface UserService {
+    User save(User user);
 
-    private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
+    List<User> findAll();
 
-    public List<User> getAllUsers() {
-        return userRepository.findAll();
-    }
+    Optional<User> findOne(Long id);
 
-    public User getUserById(Long id) {
-        return userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
-    }
+    boolean isExists(Long id);
 
-    public User createUser(String email, String rawPassword, Role role) {
-        if (userRepository.findByEmail(email).isPresent()) {
-            throw new RuntimeException("Email already in use");
-        }
+    void delete(Long id);
 
-        User user = User.builder()
-                .email(email)
-                .password(passwordEncoder.encode(rawPassword))
-                .role(role)
-                .build();
-
-        return userRepository.save(user);
-    }
-
-    public void deleteUser(Long id) {
-        userRepository.deleteById(id);
-    }
+    User linkTranslatorProfile(Long userId, TranslatorProfile profile);
 }
