@@ -14,7 +14,9 @@ import java.math.BigInteger;
 @Builder
 public class UserResponeDTO {
     private Long id;
+    private String email;
     private String phone;
+    private String password;
     private String firstName;
     private String lastName;
     private Double balance;
@@ -22,5 +24,4 @@ public class UserResponeDTO {
     private Integer totalRatings;
     private Boolean isActive;
     private Boolean isDebtor;
-    private BigInteger imageId;
 }

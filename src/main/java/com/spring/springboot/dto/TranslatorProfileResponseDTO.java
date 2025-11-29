@@ -14,7 +14,7 @@ public class TranslatorProfileResponseDTO {
     private Long id;
     private String dateOfBirth;
     private String email;
-    private Boolean isAviable;
+    private Boolean isAvailabel;
     private Boolean isOnline;
     private String levelOfKorean;
 }

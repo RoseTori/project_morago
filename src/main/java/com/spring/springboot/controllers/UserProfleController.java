@@ -18,7 +18,7 @@ import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/profiles/user")
+@RequestMapping("/api/profiles/user")
 public class UserProfleController {
     private UserProfileRepository userProfileRepository;
     private Mapper<UserProfile, UserProfileResponseDTO> mapperResponse;

@@ -19,7 +19,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 @RestController
-@RequestMapping("/profiles/translator")
+@RequestMapping("/api/profiles/translator")
 public class TranslatorProfileController {
 
     private TranslatorProfileService translatorProfileService;

@@ -37,6 +37,11 @@ public class SecurityConfig {
                                 "/swagger-ui/**",
                                 "/swagger-ui.html"
                         ).permitAll()
+                        .requestMatchers("/users/**").hasRole("ADMINISTRATOR")
+                        .requestMatchers("/api/profiles/user/create/user/**").hasRole("CLIENT")
+                        .requestMatchers("/api/profiles/user/**").hasAnyRole("CLIENT", "ADMINISTRATOR")
+                        .requestMatchers("/api/profiles/translator/create/user/**").hasRole("INTERPRETER")
+                        .requestMatchers("/api/profiles/translator/**").hasAnyRole("INTERPRETER", "ADMINISTRATOR")
 
                         .requestMatchers("/api/test/public").permitAll()
                         .requestMatchers("/api/test/secured").authenticated()
