@@ -10,8 +10,6 @@ spring:
       ddl-auto: update
     properties:
       hibernate:
-        # you can either keep this, change it, or remove it entirely.
-        # dialect: org.hibernate.dialect.MySQL8Dialect
         dialect: org.hibernate.dialect.MySQLDialect
         format_sql: true
     show-sql: true
@@ -28,10 +26,21 @@ logging:
     org.hibernate.SQL: DEBUG
     org.hibernate.type.descriptor.sql.BasicBinder: TRACE
 
-# used by OpenApiConfig (Swagger/OpenAPI)
+# =============================
+# JWT CONFIGURATION
+# =============================
+jwt:
+  # Base64-encoded secret; example value. Use your own generated secret for real use.
+  secret: "bXlTdXBlclNlY3JldEtleVRoYXQyM2lzVmVyeUxvbmcxMjM0NTY3OA=="
+  # 24 hours in milliseconds
+  expiration-ms: 86400000
+
+# =============================
+# OpenAPI / Swagger CONFIG
+# =============================
 app:
   api:
     title: "Morago Backend API"
-    description: "Demo API for user management."
+    description: "Backend API with JWT authentication and role-based access"
     version: "1.0.0"
     server-url: "http://localhost:8080"
