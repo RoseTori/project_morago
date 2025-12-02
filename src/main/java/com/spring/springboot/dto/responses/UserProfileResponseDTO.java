@@ -1,4 +1,4 @@
-package com.spring.springboot.dto;
+package com.spring.springboot.dto.responses;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,10 +9,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class UserRequestUpdateDTO {
+public class UserProfileResponseDTO {
     private Long id;
-    private String email;
-    private String phone;
-    private String firstName;
-    private String lastName;
+    private Boolean isFreeCallMade;
 }

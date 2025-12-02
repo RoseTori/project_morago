@@ -1,9 +1,9 @@
 package com.spring.springboot.controllers;
 
-import com.spring.springboot.dto.UserProfileRequestDTO;
-import com.spring.springboot.dto.UserProfileRequestUpdateDTO;
-import com.spring.springboot.dto.UserProfileResponseDTO;
-import com.spring.springboot.mappers.Mapper;
+import com.spring.springboot.dto.requests.UserProfileRequestDTO;
+import com.spring.springboot.dto.requests.UserProfileRequestUpdateDTO;
+import com.spring.springboot.dto.responses.UserProfileResponseDTO;
+import com.spring.springboot.mappers.UserProfileMapper;
 import com.spring.springboot.models.User;
 import com.spring.springboot.models.UserProfile;
 import com.spring.springboot.repositories.UserProfileRepository;
@@ -13,51 +13,42 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/profiles/user")
 public class UserProfleController {
-    private UserProfileRepository userProfileRepository;
-    private Mapper<UserProfile, UserProfileResponseDTO> mapperResponse;
-    private Mapper<UserProfile, UserProfileRequestDTO> mapperRequest;
-    private Mapper<UserProfile, UserProfileRequestUpdateDTO> mapperUpdate;
+    private UserProfileMapper userProfileMapper;
     private UserService userService;
     private UserProfileService userProfileService;
 
-    public UserProfleController(UserProfileRepository userProfileRepository,
-                                Mapper<UserProfile, UserProfileResponseDTO> mapperResponse,
-                                Mapper<UserProfile, UserProfileRequestDTO> mapperRequest,
-                                Mapper<UserProfile, UserProfileRequestUpdateDTO> mapperUpdate,
+    public UserProfleController(
+                                UserProfileMapper userProfileMapper,
                                 UserService userService,
                                 UserProfileService userProfileService) {
-        this.userProfileRepository = userProfileRepository;
-        this.mapperResponse = mapperResponse;
-        this.mapperRequest = mapperRequest;
-        this.mapperUpdate = mapperUpdate;
+        this.userProfileMapper = userProfileMapper;
         this.userService = userService;
         this.userProfileService = userProfileService;
     }
 
-    @PostMapping(path = "/create/user/{userId}")
-    public UserProfileRequestDTO create(@RequestBody UserProfileRequestDTO userProfile,
-                                        @PathVariable Long userId) {
+    @PostMapping(path = "/user/{userId}")
+    public ResponseEntity<UserProfileResponseDTO> create(@RequestBody UserProfileRequestDTO userProfile,
+                                                         @PathVariable Long userId) {
+
         User user = userService.findOne(userId)
                 .orElseThrow(() -> new NoSuchElementException("User not found"));
 
-        UserProfile profile = mapperRequest.mapToEntity(userProfile);
-
-        if(profile.getCreatedAt() == null) {
-            profile.setCreatedAt(LocalDateTime.now());
-        }
+        UserProfile profile = userProfileMapper.toEntity(userProfile);
 
         UserProfile savedProfile = userProfileService.save(profile);
+
         user.setUserProfile(savedProfile);
         User linkedUser = userService.save(user);
 
-        return mapperRequest.mapToDTO(linkedUser.getUserProfile());
+        UserProfileResponseDTO responseDTO = userProfileMapper.toResponseDTO(linkedUser.getUserProfile());
+
+        return new ResponseEntity<>(responseDTO, HttpStatus.CREATED);
     }
 
     @GetMapping(path = "/{id}")
@@ -65,7 +56,7 @@ public class UserProfleController {
         Optional<UserProfile> foundProfile = userProfileService.findOne(id);
 
         return foundProfile.map(UserProfile -> {
-            UserProfileResponseDTO userProfileResponseDTO = mapperResponse.mapToDTO(UserProfile);
+            UserProfileResponseDTO userProfileResponseDTO = userProfileMapper.toResponseDTO(foundProfile.get());
             return new ResponseEntity<>(userProfileResponseDTO, HttpStatus.OK);
         }).orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
     }
@@ -78,11 +69,11 @@ public class UserProfleController {
 
         profileDTO.setId(id);
 
-        UserProfile incomingProfile =  mapperUpdate.mapToEntity(profileDTO);
+        UserProfile incomingProfile =  userProfileMapper.toEntity(profileDTO);
         UserProfile updatedProfile = userProfileService.save(incomingProfile);
 
         return new ResponseEntity<>(
-                mapperResponse.mapToDTO(updatedProfile),
+                userProfileMapper.toResponseDTO(updatedProfile),
                 HttpStatus.OK);
     }
 

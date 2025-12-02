@@ -6,6 +6,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -23,8 +24,12 @@ public class TranslatorProfileServiceImpl implements TranslatorProfileService {
     }
 
     @Override
-    public TranslatorProfile save(TranslatorProfile translatorProfile) {
-        return translatorProfileRepository.save(translatorProfile);
+    public TranslatorProfile save(TranslatorProfile profile) {
+        if (profile.getCreatedAt() == null) {
+            profile.setCreatedAt(LocalDateTime.now());
+        }
+
+        return translatorProfileRepository.save(profile);
     }
 
     @Override
