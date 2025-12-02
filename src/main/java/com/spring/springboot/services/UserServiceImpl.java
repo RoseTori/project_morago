@@ -1,19 +1,19 @@
 package com.spring.springboot.services;
 
+import com.spring.springboot.dto.responses.UserResponeDTO;
+import com.spring.springboot.mappers.UserMapper;
 import com.spring.springboot.models.TranslatorProfile;
 import com.spring.springboot.models.User;
 import com.spring.springboot.repositories.UserRepository;
 import jakarta.transaction.Transactional;
-import jakarta.transaction.UserTransaction;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
-import java.util.stream.Collectors;
-import java.util.stream.StreamSupport;
 
 @Service
 @Transactional
@@ -21,6 +21,8 @@ public class UserServiceImpl implements UserService {
 
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private UserMapper userMapper;
 
     public UserServiceImpl(UserRepository userRepository) {
         this.userRepository = userRepository;
@@ -35,12 +37,10 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public List<User> findAll() {
-        return StreamSupport.stream(userRepository
-                .findAll()
-                .spliterator(),
-                false)
-                .collect(Collectors.toList());
+    public Page<UserResponeDTO> findAll(Pageable pageable) {
+        Page<User> userPage = userRepository.findAll(pageable);
+
+        return userPage.map(userMapper::toResponseDTO);
     }
 
     @Override

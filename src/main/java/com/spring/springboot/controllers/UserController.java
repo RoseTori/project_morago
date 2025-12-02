@@ -3,58 +3,56 @@ package com.spring.springboot.controllers;
 import com.spring.springboot.dto.requests.UserRequestDTO;
 import com.spring.springboot.dto.requests.UserRequestUpdateDTO;
 import com.spring.springboot.dto.responses.UserResponeDTO;
-import com.spring.springboot.mappers.Mapper;
+import com.spring.springboot.mappers.UserMapper;
 import com.spring.springboot.models.User;
 import com.spring.springboot.services.UserService;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.data.domain.Pageable;
+import org.springframework.web.bind.annotation.GetMapping;
 
-import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
     private UserService userService;
-    private Mapper<User, UserResponeDTO> mapperResponse;
-    private Mapper<User, UserRequestDTO> mapperRequest;
-    private Mapper<User, UserRequestUpdateDTO> mapperUpdate;
+    private UserMapper userMapper;
 
 
     public  UserController(UserService userService,
-                           Mapper<User, UserResponeDTO> mapperResponse,
-                           Mapper<User, UserRequestDTO> mapperRequest,
-                           Mapper<User, UserRequestUpdateDTO> mapperUpdate) {
+                           UserMapper userMapper) {
         this.userService = userService;
-        this.mapperResponse = mapperResponse;
-        this.mapperRequest = mapperRequest;
-        this.mapperUpdate = mapperUpdate;
+        this.userMapper = userMapper;
     }
 
     @PostMapping(path = "/")
-    public UserRequestDTO createUser(@RequestBody UserRequestDTO userDTO) {
-        User user = mapperRequest.mapToEntity(userDTO);
+    public ResponseEntity<UserResponeDTO> createUser(@RequestBody UserRequestDTO userDTO) {
 
+        User user = userMapper.toEntity(userDTO);
         User savedUser = userService.save(user);
-        return mapperRequest.mapToDTO(savedUser);
+
+        UserResponeDTO responseDTO = userMapper.toResponseDTO(savedUser);
+
+        return new ResponseEntity<>(responseDTO, HttpStatus.CREATED);
     }
 
-    @GetMapping(path = "/list")
-    public List<UserResponeDTO> listUsers() {
-        List<User> users =  userService.findAll();
-        return users.stream()
-                .map(mapperResponse::mapToDTO)
-                .collect(Collectors.toList());
+    @GetMapping(path = "/")
+    public ResponseEntity<Page<UserResponeDTO>> listUsers(Pageable pageable) {
+
+        Page<UserResponeDTO> usersPage = userService.findAll(pageable);
+
+        return new ResponseEntity<>(usersPage, HttpStatus.OK);
     }
 
     @GetMapping(path = "/{id}")
     public ResponseEntity<UserResponeDTO> readUser(@PathVariable("id") Long id) {
         Optional<User> foundUser = userService.findOne(id);
-        return foundUser.map(User -> {
-           UserResponeDTO userResponeDTO = mapperResponse.mapToDTO(User);
-           return new ResponseEntity<>(userResponeDTO, HttpStatus.OK);
+        return foundUser.map(user -> {
+            UserResponeDTO userResponeDTO = userMapper.toResponseDTO(user);
+            return new ResponseEntity<>(userResponeDTO, HttpStatus.OK);
         }).orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
 
     }
@@ -65,10 +63,12 @@ public class UserController {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
         userDTO.setId(id);
-        User user = mapperUpdate.mapToEntity(userDTO);
+
+        User user = userMapper.toEntity(userDTO);
         User savedUser = userService.save(user);
+
         return new ResponseEntity<>(
-                mapperResponse.mapToDTO(savedUser),
+                userMapper.toResponseDTO(savedUser),
                 HttpStatus.OK);
     }
 

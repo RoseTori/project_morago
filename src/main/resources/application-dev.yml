@@ -19,7 +19,7 @@ spring:
       platform: mysql
 
 server:
-  port: 8080
+  port: ${db_port}
 
 logging:
   level:
@@ -31,7 +31,7 @@ logging:
 # =============================
 jwt:
   # Base64-encoded secret; example value. Use your own generated secret for real use.
-  secret: "bXlTdXBlclNlY3JldEtleVRoYXQyM2lzVmVyeUxvbmcxMjM0NTY3OA=="
+  secret: ${jwt_secret}
   # 24 hours in milliseconds
   expiration-ms: 86400000
 
