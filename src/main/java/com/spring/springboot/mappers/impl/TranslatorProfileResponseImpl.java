@@ -1,6 +1,6 @@
 package com.spring.springboot.mappers.impl;
 
-import com.spring.springboot.dto.TranslatorProfileResponseDTO;
+import com.spring.springboot.dto.responses.TranslatorProfileResponseDTO;
 import com.spring.springboot.mappers.Mapper;
 import com.spring.springboot.models.TranslatorProfile;
 import org.modelmapper.ModelMapper;

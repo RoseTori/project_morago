@@ -1,8 +1,8 @@
 package com.spring.springboot.controllers;
 
-import com.spring.springboot.dto.UserRequestDTO;
-import com.spring.springboot.dto.UserRequestUpdateDTO;
-import com.spring.springboot.dto.UserResponeDTO;
+import com.spring.springboot.dto.requests.UserRequestDTO;
+import com.spring.springboot.dto.requests.UserRequestUpdateDTO;
+import com.spring.springboot.dto.responses.UserResponeDTO;
 import com.spring.springboot.mappers.Mapper;
 import com.spring.springboot.models.User;
 import com.spring.springboot.services.UserService;
@@ -10,7 +10,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -34,13 +33,10 @@ public class UserController {
         this.mapperUpdate = mapperUpdate;
     }
 
-    @PostMapping(path = "/create")
+    @PostMapping(path = "/")
     public UserRequestDTO createUser(@RequestBody UserRequestDTO userDTO) {
         User user = mapperRequest.mapToEntity(userDTO);
 
-        if (user.getCreatedAt() == null) {
-            user.setCreatedAt(LocalDateTime.now());
-        }
         User savedUser = userService.save(user);
         return mapperRequest.mapToDTO(savedUser);
     }
@@ -76,7 +72,7 @@ public class UserController {
                 HttpStatus.OK);
     }
 
-    @DeleteMapping(path = "/delete/{id}")
+    @DeleteMapping(path = "/{id}")
     public ResponseEntity deleteUser(@PathVariable("id") Long id) {
 
         if(!userService.isExists(id)) {

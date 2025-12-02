@@ -1,8 +1,8 @@
 package com.spring.springboot.controllers;
 
-import com.spring.springboot.dto.UserProfileRequestDTO;
-import com.spring.springboot.dto.UserProfileRequestUpdateDTO;
-import com.spring.springboot.dto.UserProfileResponseDTO;
+import com.spring.springboot.dto.requests.UserProfileRequestDTO;
+import com.spring.springboot.dto.requests.UserProfileRequestUpdateDTO;
+import com.spring.springboot.dto.responses.UserProfileResponseDTO;
 import com.spring.springboot.mappers.Mapper;
 import com.spring.springboot.models.User;
 import com.spring.springboot.models.UserProfile;
@@ -13,7 +13,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 
@@ -41,23 +40,23 @@ public class UserProfleController {
         this.userProfileService = userProfileService;
     }
 
-    @PostMapping(path = "/create/user/{userId}")
-    public UserProfileRequestDTO create(@RequestBody UserProfileRequestDTO userProfile,
-                                        @PathVariable Long userId) {
+    @PostMapping(path = "/user/{userId}")
+    public ResponseEntity<UserProfileResponseDTO> create(@RequestBody UserProfileRequestDTO userProfile,
+                                                         @PathVariable Long userId) {
+
         User user = userService.findOne(userId)
                 .orElseThrow(() -> new NoSuchElementException("User not found"));
 
         UserProfile profile = mapperRequest.mapToEntity(userProfile);
 
-        if(profile.getCreatedAt() == null) {
-            profile.setCreatedAt(LocalDateTime.now());
-        }
-
         UserProfile savedProfile = userProfileService.save(profile);
+
         user.setUserProfile(savedProfile);
         User linkedUser = userService.save(user);
 
-        return mapperRequest.mapToDTO(linkedUser.getUserProfile());
+        UserProfileResponseDTO responseDTO = mapperResponse.mapToDTO(linkedUser.getUserProfile());
+
+        return new ResponseEntity<>(responseDTO, HttpStatus.CREATED);
     }
 
     @GetMapping(path = "/{id}")

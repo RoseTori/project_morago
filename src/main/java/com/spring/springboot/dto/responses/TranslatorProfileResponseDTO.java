@@ -1,4 +1,4 @@
-package com.spring.springboot.dto;
+package com.spring.springboot.dto.responses;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,7 +9,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class TranslatorProfileRequestUpdateDTO {
+public class TranslatorProfileResponseDTO {
+
     private Long id;
     private String dateOfBirth;
     private String email;

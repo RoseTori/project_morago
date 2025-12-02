@@ -1,8 +1,8 @@
 package com.spring.springboot.controllers;
 
-import com.spring.springboot.dto.TranslatorProfileRequestDTO;
-import com.spring.springboot.dto.TranslatorProfileRequestUpdateDTO;
-import com.spring.springboot.dto.TranslatorProfileResponseDTO;
+import com.spring.springboot.dto.requests.TranslatorProfileRequestDTO;
+import com.spring.springboot.dto.requests.TranslatorProfileRequestUpdateDTO;
+import com.spring.springboot.dto.responses.TranslatorProfileResponseDTO;
 import com.spring.springboot.mappers.Mapper;
 import com.spring.springboot.models.TranslatorProfile;
 import com.spring.springboot.models.User;
@@ -12,11 +12,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
-import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/profiles/translator")
@@ -40,23 +37,23 @@ public class TranslatorProfileController {
         this.userService = userService;
     }
 
-    @PostMapping(path = "/create/user/{Id}")
-    public TranslatorProfileRequestDTO create(@RequestBody TranslatorProfileRequestDTO translatorProfile,
-                                              @PathVariable Long userId) {
+    @PostMapping(path = "/user/{userId}") // Note: Corrected placeholder to {userId}
+    public ResponseEntity<TranslatorProfileResponseDTO> create(@RequestBody TranslatorProfileRequestDTO translatorProfile,
+                                                               @PathVariable Long userId) {
+
         User user = userService.findOne(userId)
                 .orElseThrow(() -> new NoSuchElementException("User not found"));
 
         TranslatorProfile profile = mapperRequest.mapToEntity(translatorProfile);
 
-        if(profile.getCreatedAt() == null) {
-            profile.setCreatedAt(LocalDateTime.now());
-        }
 
         TranslatorProfile savedProfile = translatorProfileService.save(profile);
+
         user.setTranslatorProfile(savedProfile);
-        userService.linkTranslatorProfile(userId, savedProfile);
         User linkedUser = userService.save(user);
-        return mapperRequest.mapToDTO(linkedUser.getTranslatorProfile());
+        TranslatorProfileResponseDTO responseDTO = mapperResponse.mapToDTO(linkedUser.getTranslatorProfile());
+
+        return new ResponseEntity<>(responseDTO, HttpStatus.CREATED);
     }
 
     @GetMapping(path = "/{id}")
@@ -85,7 +82,7 @@ public class TranslatorProfileController {
                 HttpStatus.OK);
     }
 
-    @DeleteMapping(path = "/delete/{id}")
+    @DeleteMapping(path = "/{id}")
     public ResponseEntity delete(@PathVariable("id") Long id) {
         if(!translatorProfileService.isExists(id)) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);

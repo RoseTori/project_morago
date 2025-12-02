@@ -1,5 +1,6 @@
-package com.spring.springboot.dto;
+package com.spring.springboot.dto.requests;
 
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -9,7 +10,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class UserProfileRequestUpdateDTO {
-    private Long id;
+public class UserProfileRequestDTO {
+
     private Boolean isFreeCallMade;
 }

@@ -1,6 +1,6 @@
 package com.spring.springboot.mappers.impl;
 
-import com.spring.springboot.dto.UserProfileResponseDTO;
+import com.spring.springboot.dto.responses.UserProfileResponseDTO;
 import com.spring.springboot.mappers.Mapper;
 import com.spring.springboot.models.UserProfile;
 import org.modelmapper.ModelMapper;
