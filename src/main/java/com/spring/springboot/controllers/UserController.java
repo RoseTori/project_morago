@@ -5,7 +5,7 @@ import com.spring.springboot.dto.requests.UserRequestUpdateDTO;
 import com.spring.springboot.dto.responses.UserResponeDTO;
 import com.spring.springboot.mappers.UserMapper;
 import com.spring.springboot.models.User;
-import com.spring.springboot.services.UserService;
+import com.spring.springboot.services.interfaces.UserService;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

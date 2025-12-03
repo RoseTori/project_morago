@@ -1,10 +1,10 @@
-package com.spring.springboot.services;
+package com.spring.springboot.services.implementations;
 
 import com.spring.springboot.models.TranslatorProfile;
 import com.spring.springboot.repositories.TranslatorProfileRepository;
-import jakarta.transaction.Transactional;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.spring.springboot.services.interfaces.TranslatorProfileService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -13,10 +13,8 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 @Service
-@Transactional
 public class TranslatorProfileServiceImpl implements TranslatorProfileService {
 
-    @Autowired
     TranslatorProfileRepository translatorProfileRepository;
 
     public TranslatorProfileServiceImpl(TranslatorProfileRepository translatorProfileRepository) {
@@ -33,6 +31,7 @@ public class TranslatorProfileServiceImpl implements TranslatorProfileService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<TranslatorProfile> findAll() {
         return StreamSupport.stream(translatorProfileRepository
                 .findAll()
@@ -43,6 +42,7 @@ public class TranslatorProfileServiceImpl implements TranslatorProfileService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Optional<TranslatorProfile> findOne(Long id) {
         return translatorProfileRepository.findById(id);
     }

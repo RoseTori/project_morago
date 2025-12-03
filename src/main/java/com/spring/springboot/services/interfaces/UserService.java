@@ -1,4 +1,4 @@
-package com.spring.springboot.services;
+package com.spring.springboot.services.interfaces;
 
 import com.spring.springboot.dto.responses.UserResponeDTO;
 import com.spring.springboot.models.TranslatorProfile;
@@ -6,7 +6,7 @@ import com.spring.springboot.models.User;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import java.util.List;
+
 import java.util.Optional;
 
 public interface UserService {

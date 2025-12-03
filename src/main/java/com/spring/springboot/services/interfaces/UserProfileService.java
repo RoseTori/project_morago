@@ -1,6 +1,5 @@
-package com.spring.springboot.services;
+package com.spring.springboot.services.interfaces;
 
-import com.spring.springboot.models.TranslatorProfile;
 import com.spring.springboot.models.UserProfile;
 
 import java.util.List;

@@ -1,9 +1,8 @@
-package com.spring.springboot.services;
+package com.spring.springboot.services.implementations;
 
-import com.spring.springboot.models.User;
 import com.spring.springboot.models.UserProfile;
 import com.spring.springboot.repositories.UserProfileRepository;
-import com.spring.springboot.repositories.UserRepository;
+import com.spring.springboot.services.interfaces.UserProfileService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,10 +14,8 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 @Service
-@Transactional
 public class UserProfileServiceImpl implements UserProfileService {
 
-    @Autowired
     UserProfileRepository userProfileRepository;
 
     public UserProfileServiceImpl(UserProfileRepository userProfileRepository) {
@@ -34,6 +31,7 @@ public class UserProfileServiceImpl implements UserProfileService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<UserProfile> findAll() {
         return StreamSupport.stream(userProfileRepository
                                 .findAll()
@@ -43,6 +41,7 @@ public class UserProfileServiceImpl implements UserProfileService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Optional<UserProfile> findOne(Long id) {
         return userProfileRepository.findById(id);
     }

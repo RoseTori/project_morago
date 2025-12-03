@@ -1,31 +1,30 @@
-package com.spring.springboot.services;
+package com.spring.springboot.services.implementations;
 
 import com.spring.springboot.dto.responses.UserResponeDTO;
 import com.spring.springboot.mappers.UserMapper;
 import com.spring.springboot.models.TranslatorProfile;
 import com.spring.springboot.models.User;
 import com.spring.springboot.repositories.UserRepository;
-import jakarta.transaction.Transactional;
+import com.spring.springboot.services.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @Service
-@Transactional
 public class UserServiceImpl implements UserService {
 
-    @Autowired
     private UserRepository userRepository;
-    @Autowired
     private UserMapper userMapper;
 
-    public UserServiceImpl(UserRepository userRepository) {
+    public UserServiceImpl(UserRepository userRepository, UserMapper userMapper) {
         this.userRepository = userRepository;
+        this.userMapper = userMapper;
     }
 
     @Override
@@ -37,6 +36,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Page<UserResponeDTO> findAll(Pageable pageable) {
         Page<User> userPage = userRepository.findAll(pageable);
 
@@ -44,6 +44,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Optional<User> findOne(Long id) {
         return userRepository.findById(id);
     }
