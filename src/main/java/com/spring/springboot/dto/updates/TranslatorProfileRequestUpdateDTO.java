@@ -1,4 +1,4 @@
-package com.spring.springboot.dto.requests;
+package com.spring.springboot.dto.updates;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

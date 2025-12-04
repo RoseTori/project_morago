@@ -4,6 +4,7 @@ import com.spring.springboot.dto.responses.UserResponeDTO;
 import com.spring.springboot.models.TranslatorProfile;
 import com.spring.springboot.models.User;
 
+import com.spring.springboot.models.UserProfile;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -21,4 +22,6 @@ public interface UserService {
     void delete(Long id);
 
     User linkTranslatorProfile(Long userId, TranslatorProfile profile);
+
+    User linkUserProfile(Long userId, UserProfile profile);
 }

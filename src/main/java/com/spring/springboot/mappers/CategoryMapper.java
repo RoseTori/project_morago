@@ -1,7 +1,7 @@
 package com.spring.springboot.mappers;
 
 import com.spring.springboot.dto.requests.CategoryRequestDTO;
-import com.spring.springboot.dto.requests.CategoryRequestUpdateDTO;
+import com.spring.springboot.dto.updates.CategoryRequestUpdateDTO;
 import com.spring.springboot.dto.responses.CategoryResponseDTO;
 import com.spring.springboot.models.Category;
 import org.mapstruct.Mapper;

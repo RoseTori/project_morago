@@ -24,7 +24,6 @@ public class ThemeResponseDTO {
     private BigDecimal nightPrice;
     private String description;
     private Boolean isPopular;
-
     private FileResponseDTO icon;
     private CategoryResponseDTO category;
 }

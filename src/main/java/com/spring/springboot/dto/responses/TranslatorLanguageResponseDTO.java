@@ -1,5 +1,4 @@
-package com.spring.springboot.dto.requests;
-
+package com.spring.springboot.dto.responses;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -10,10 +9,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class CategoryRequestUpdateDTO {
-
-    private Long id;
-    private String name;
-    private Boolean isActive;
-
+public class TranslatorLanguageResponseDTO {
+    private Long translatorId;
+    private Long languageId;
 }

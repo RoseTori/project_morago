@@ -1,7 +1,7 @@
 package com.spring.springboot.mappers;
 
 import com.spring.springboot.dto.requests.LanguageRequestDTO;
-import com.spring.springboot.dto.requests.LanguageRequestUpdateDTO;
+import com.spring.springboot.dto.updates.LanguageRequestUpdateDTO;
 import com.spring.springboot.dto.responses.LanguageResponseDTO;
 import com.spring.springboot.models.Language;
 import org.mapstruct.Mapper;

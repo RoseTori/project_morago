@@ -1,6 +1,5 @@
-package com.spring.springboot.dto.requests;
+package com.spring.springboot.dto.updates;
 
-import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

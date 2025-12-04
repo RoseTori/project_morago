@@ -1,7 +1,7 @@
 package com.spring.springboot.controllers;
 
 import com.spring.springboot.dto.requests.LanguageRequestDTO;
-import com.spring.springboot.dto.requests.LanguageRequestUpdateDTO;
+import com.spring.springboot.dto.updates.LanguageRequestUpdateDTO;
 import com.spring.springboot.dto.responses.LanguageResponseDTO;
 import com.spring.springboot.mappers.LanguageMapper;
 import com.spring.springboot.models.Language;
@@ -74,4 +74,6 @@ public class LanguageController {
         languageService.delete(id);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
+
+
 }

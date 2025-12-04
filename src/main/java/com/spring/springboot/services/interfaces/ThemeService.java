@@ -1,5 +1,6 @@
 package com.spring.springboot.services.interfaces;
 
+import com.spring.springboot.dto.patches.ThemeRequestPatchDTO;
 import com.spring.springboot.dto.responses.ThemeResponseDTO;
 import com.spring.springboot.models.Theme;
 import org.springframework.data.domain.Page;
@@ -17,4 +18,6 @@ public interface ThemeService {
     void delete(Long id);
 
     boolean isExists(Long id);
+
+    Theme patchUpdateTheme(Long id, ThemeRequestPatchDTO patchDTO);
 }

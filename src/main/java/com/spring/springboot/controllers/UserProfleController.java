@@ -1,7 +1,7 @@
 package com.spring.springboot.controllers;
 
 import com.spring.springboot.dto.requests.UserProfileRequestDTO;
-import com.spring.springboot.dto.requests.UserProfileRequestUpdateDTO;
+import com.spring.springboot.dto.updates.UserProfileRequestUpdateDTO;
 import com.spring.springboot.dto.responses.UserProfileResponseDTO;
 import com.spring.springboot.mappers.UserProfileMapper;
 import com.spring.springboot.models.User;

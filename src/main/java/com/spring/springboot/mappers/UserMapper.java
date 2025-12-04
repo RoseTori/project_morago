@@ -2,7 +2,7 @@ package com.spring.springboot.mappers;
 
 
 import com.spring.springboot.dto.requests.UserRequestDTO;
-import com.spring.springboot.dto.requests.UserRequestUpdateDTO;
+import com.spring.springboot.dto.updates.UserRequestUpdateDTO;
 import com.spring.springboot.dto.responses.UserResponeDTO;
 import com.spring.springboot.models.User;
 import org.mapstruct.Mapper;

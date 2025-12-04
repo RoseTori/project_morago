@@ -1,11 +1,18 @@
 package com.spring.springboot.controllers;
 
+import com.spring.springboot.dto.patches.TranslatorProfilePatchDTO;
+import com.spring.springboot.dto.patches.UserProfilePatchDTO;
 import com.spring.springboot.dto.requests.UserRequestDTO;
-import com.spring.springboot.dto.requests.UserRequestUpdateDTO;
+import com.spring.springboot.dto.updates.UserRequestUpdateDTO;
 import com.spring.springboot.dto.responses.UserResponeDTO;
 import com.spring.springboot.mappers.UserMapper;
+import com.spring.springboot.models.TranslatorProfile;
 import com.spring.springboot.models.User;
+import com.spring.springboot.models.UserProfile;
+import com.spring.springboot.services.interfaces.TranslatorProfileService;
+import com.spring.springboot.services.interfaces.UserProfileService;
 import com.spring.springboot.services.interfaces.UserService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,20 +20,18 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
     private UserService userService;
     private UserMapper userMapper;
+    private TranslatorProfileService translatorProfileService;
+    private UserProfileService userProfileService;
 
-
-    public  UserController(UserService userService,
-                           UserMapper userMapper) {
-        this.userService = userService;
-        this.userMapper = userMapper;
-    }
 
     @PostMapping(path = "/")
     public ResponseEntity<UserResponeDTO> createUser(@RequestBody UserRequestDTO userDTO) {
@@ -81,5 +86,39 @@ public class UserController {
 
         userService.delete(id);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+
+    @PatchMapping(path = "/{userId}/translator-profile")
+    public ResponseEntity<UserResponeDTO> linkTranslatorProfile(
+            @PathVariable("userId") Long userId,
+            @RequestBody TranslatorProfilePatchDTO request) { //
+
+        Long profileId = request.getTranslatorProfileId();
+
+        TranslatorProfile profile = translatorProfileService.findOne(profileId)
+                .orElseThrow(() -> new NoSuchElementException("Translator Profile not found"));
+
+        User updatedUser = userService.linkTranslatorProfile(userId, profile);
+
+        return new ResponseEntity<>(
+                userMapper.toResponseDTO(updatedUser),
+                HttpStatus.OK);
+    }
+
+    @PatchMapping(path = "/{userId}/user-profile")
+    public ResponseEntity<UserResponeDTO> linkUserProfile(
+            @PathVariable("userId") Long userId,
+            @RequestBody UserProfilePatchDTO request) {
+
+        Long profileId = request.getUserProfileId();
+
+        UserProfile profile = userProfileService.findOne(profileId)
+                .orElseThrow(() -> new NoSuchElementException("User Profile not found"));
+
+        User updatedUser = userService.linkUserProfile(userId, profile);
+
+        return new ResponseEntity<>(
+                userMapper.toResponseDTO(updatedUser),
+                HttpStatus.OK);
     }
 }

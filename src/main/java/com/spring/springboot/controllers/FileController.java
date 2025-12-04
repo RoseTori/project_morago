@@ -1,7 +1,7 @@
 package com.spring.springboot.controllers;
 
 import com.spring.springboot.dto.requests.FileRequestDTO;
-import com.spring.springboot.dto.requests.FileRequestUpdateDTO;
+import com.spring.springboot.dto.updates.FileRequestUpdateDTO;
 import com.spring.springboot.dto.responses.FileResponseDTO;
 import com.spring.springboot.mappers.FileMapper;
 import com.spring.springboot.models.File;

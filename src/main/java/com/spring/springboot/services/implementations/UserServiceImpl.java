@@ -4,6 +4,7 @@ import com.spring.springboot.dto.responses.UserResponeDTO;
 import com.spring.springboot.mappers.UserMapper;
 import com.spring.springboot.models.TranslatorProfile;
 import com.spring.springboot.models.User;
+import com.spring.springboot.models.UserProfile;
 import com.spring.springboot.repositories.UserRepository;
 import com.spring.springboot.services.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -64,6 +65,14 @@ public class UserServiceImpl implements UserService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new NoSuchElementException("User not found"));
         user.setTranslatorProfile(profile);
+        return userRepository.save(user);
+    }
+
+    @Override
+    public User linkUserProfile(Long userId, UserProfile profile) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new NoSuchElementException("User not found"));
+        user.setUserProfile(profile);
         return userRepository.save(user);
     }
 
