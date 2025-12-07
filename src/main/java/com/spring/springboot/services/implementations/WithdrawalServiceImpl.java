@@ -46,7 +46,6 @@ public class WithdrawalServiceImpl implements WithdrawalService {
         if (withdrawal.getCreatedAt() == null) {
             withdrawal.setCreatedAt(LocalDateTime.now());
         }
-        withdrawal.setUpdatedAt(LocalDateTime.now());
 
         return withdrawalRepository.save(withdrawal);
     }

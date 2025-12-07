@@ -61,6 +61,7 @@ public class ThemeServiceImpl implements ThemeService {
         themeRepository.deleteById(id);
     }
 
+    @Transactional
     @Override
     public Theme patchUpdateTheme(Long id, ThemeRequestPatchDTO patchDTO) {
         Theme existingTheme = themeRepository.findById(id)

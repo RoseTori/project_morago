@@ -14,7 +14,7 @@ import java.time.LocalTime;
 @NoArgsConstructor
 @Builder
 @Table(name = "notifications")
-public class Notification {
+public class Notification extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

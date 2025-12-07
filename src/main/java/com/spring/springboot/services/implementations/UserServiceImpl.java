@@ -60,6 +60,7 @@ public class UserServiceImpl implements UserService {
         userRepository.deleteById(id);
     }
 
+    @Transactional
     @Override
     public User linkTranslatorProfile(Long userId, TranslatorProfile profile) {
         User user = userRepository.findById(userId)
@@ -68,6 +69,7 @@ public class UserServiceImpl implements UserService {
         return userRepository.save(user);
     }
 
+    @Transactional
     @Override
     public User linkUserProfile(Long userId, UserProfile profile) {
         User user = userRepository.findById(userId)
