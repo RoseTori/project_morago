@@ -7,6 +7,7 @@ import com.spring.springboot.dto.updates.ThemeRequestUpdateDTO;
 import com.spring.springboot.mappers.ThemeMapper;
 import com.spring.springboot.models.Theme;
 import com.spring.springboot.services.interfaces.ThemeService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -17,14 +18,10 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/themes")
+@RequiredArgsConstructor
 public class ThemeController {
     ThemeService themeService;
     ThemeMapper themeMapper;
-
-    public ThemeController(ThemeService themeService, ThemeMapper themeMapper) {
-        this.themeService = themeService;
-        this.themeMapper = themeMapper;
-    }
 
     @PostMapping(path = "/")
     public ResponseEntity<ThemeResponseDTO> create(@RequestBody ThemeRequestDTO themeRequestDTO) {

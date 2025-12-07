@@ -6,6 +6,7 @@ import com.spring.springboot.dto.responses.FileResponseDTO;
 import com.spring.springboot.mappers.FileMapper;
 import com.spring.springboot.models.File;
 import com.spring.springboot.services.interfaces.FileService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -16,14 +17,10 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/files")
+@RequiredArgsConstructor
 public class FileController {
     private FileService fileService;
     private FileMapper fileMapper;
-
-    public  FileController(FileService fileService, FileMapper fileMapper) {
-        this.fileService = fileService;
-        this.fileMapper = fileMapper;
-    }
 
     @PostMapping(path = "/")
     public ResponseEntity<FileResponseDTO> save(@RequestBody FileRequestDTO fileRequestDTO) {

@@ -1,5 +1,6 @@
 package com.spring.springboot.mappers;
 
+import com.spring.springboot.dto.patches.ThemeRequestPatchDTO;
 import com.spring.springboot.dto.requests.ThemeRequestDTO;
 import com.spring.springboot.dto.responses.CategoryResponseDTO;
 import com.spring.springboot.dto.responses.ThemeResponseDTO;
@@ -11,7 +12,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-03T21:06:19+0900",
+    date = "2025-12-07T21:01:56+0900",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
@@ -72,6 +73,15 @@ public class ThemeMapperImpl implements ThemeMapper {
         themeResponseDTO.category( categoryToCategoryResponseDTO( entity.getCategory() ) );
 
         return themeResponseDTO.build();
+    }
+
+    @Override
+    public void updateThemeFromPatchDTO(ThemeRequestPatchDTO patchDTO, Theme existingTheme) {
+        if ( patchDTO == null ) {
+            return;
+        }
+
+        existingTheme.setName( patchDTO.getName() );
     }
 
     protected CategoryResponseDTO categoryToCategoryResponseDTO(Category category) {

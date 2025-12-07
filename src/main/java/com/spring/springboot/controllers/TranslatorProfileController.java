@@ -8,6 +8,7 @@ import com.spring.springboot.models.TranslatorProfile;
 import com.spring.springboot.models.User;
 import com.spring.springboot.services.interfaces.TranslatorProfileService;
 import com.spring.springboot.services.interfaces.UserService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,19 +18,12 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/profiles/translator")
+@RequiredArgsConstructor
 public class TranslatorProfileController {
 
     private final TranslatorProfileService translatorProfileService;
     private final TranslatorProfileMapper translatorProfileMapper;
     private final UserService userService;
-
-    public TranslatorProfileController(TranslatorProfileService translatorProfileService,
-                                       TranslatorProfileMapper translatorProfileMapper,
-                                       UserService userService) {
-        this.translatorProfileService = translatorProfileService;
-        this.translatorProfileMapper = translatorProfileMapper;
-        this.userService = userService;
-    }
 
     @PostMapping(path = "/user/{userId}")
     public ResponseEntity<TranslatorProfileResponseDTO> create(@RequestBody TranslatorProfileRequestDTO translatorProfile,

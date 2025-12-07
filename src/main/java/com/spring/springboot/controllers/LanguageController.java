@@ -6,6 +6,7 @@ import com.spring.springboot.dto.responses.LanguageResponseDTO;
 import com.spring.springboot.mappers.LanguageMapper;
 import com.spring.springboot.models.Language;
 import com.spring.springboot.services.interfaces.LanguageService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -16,15 +17,11 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/languages")
+@RequiredArgsConstructor
 public class LanguageController {
 
     private final LanguageService languageService;
     private final LanguageMapper languageMapper;
-
-    public LanguageController(LanguageService languageService, LanguageMapper languageMapper) {
-        this.languageService = languageService;
-        this.languageMapper = languageMapper;
-    }
 
     @PostMapping
     public ResponseEntity<LanguageResponseDTO> create(@RequestBody LanguageRequestDTO languageDTO) {

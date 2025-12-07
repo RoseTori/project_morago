@@ -6,6 +6,7 @@ import com.spring.springboot.dto.responses.CategoryResponseDTO;
 import com.spring.springboot.mappers.CategoryMapper;
 import com.spring.springboot.models.Category;
 import com.spring.springboot.services.interfaces.CategoryService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -18,15 +19,11 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/categories")
+@RequiredArgsConstructor
 public class CategoryController {
 
     private final CategoryService categoryService;
     private final CategoryMapper categoryMapper;
-
-    public CategoryController(CategoryService categoryService, CategoryMapper categoryMapper) {
-        this.categoryService = categoryService;
-        this.categoryMapper = categoryMapper;
-    }
 
     @PostMapping(path = "/")
     public ResponseEntity<CategoryResponseDTO> create(@RequestBody CategoryRequestDTO categoryDTO) {

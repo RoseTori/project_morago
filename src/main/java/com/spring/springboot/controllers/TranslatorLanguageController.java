@@ -6,6 +6,7 @@ import com.spring.springboot.mappers.TranslatorLanguageMapper;
 import com.spring.springboot.models.TranslatorLanguage;
 import com.spring.springboot.models.compositekeys.TranslatorLanguageId;
 import com.spring.springboot.services.interfaces.TranslatorLanguageService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -16,16 +17,12 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/translator-languages")
+@RequiredArgsConstructor
 public class TranslatorLanguageController {
 
     private final TranslatorLanguageService translatorLanguageService;
     private final TranslatorLanguageMapper translatorLanguageMapper;
 
-    public TranslatorLanguageController(TranslatorLanguageService translatorLanguageService,
-                                        TranslatorLanguageMapper translatorLanguageMapper) {
-        this.translatorLanguageService = translatorLanguageService;
-        this.translatorLanguageMapper = translatorLanguageMapper;
-    }
 
     @PostMapping
     public ResponseEntity<TranslatorLanguageResponseDTO> create(
