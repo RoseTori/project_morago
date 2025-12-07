@@ -16,6 +16,7 @@ public class TestController {
     }
 
     @GetMapping("/secured")
+    @PreAuthorize("isAuthenticated()")
     public String secured(Authentication authentication) {
         return "Hello " + authentication.getName() + ", you are authenticated!";
     }

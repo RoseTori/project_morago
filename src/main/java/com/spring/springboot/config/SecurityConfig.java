@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -12,6 +13,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity(prePostEnabled = true)
 @RequiredArgsConstructor
 public class SecurityConfig {
 
@@ -37,6 +39,11 @@ public class SecurityConfig {
                                 "/swagger-ui/**",
                                 "/swagger-ui.html"
                         ).permitAll()
+
+                        // Admin-only API
+                        .requestMatchers("/api/admin/**").hasRole("ADMINISTRATOR")
+
+                        // Existing mappings
                         .requestMatchers("/users/**").hasRole("ADMINISTRATOR")
                         .requestMatchers("/api/profiles/user/create/user/**").hasRole("CLIENT")
                         .requestMatchers("/api/profiles/user/**").hasAnyRole("CLIENT", "ADMINISTRATOR")
@@ -46,7 +53,6 @@ public class SecurityConfig {
                         .requestMatchers("/api/test/public").permitAll()
                         .requestMatchers("/api/test/secured").authenticated()
 
-                        // Role-based endpoints
                         .requestMatchers("/api/test/admin").hasRole("ADMINISTRATOR")
                         .requestMatchers("/api/test/client").hasRole("CLIENT")
                         .requestMatchers("/api/test/interpreter").hasRole("INTERPRETER")

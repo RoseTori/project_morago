@@ -20,6 +20,7 @@ import java.util.Map;
 public class AuthService {
 
     private final UserRepository userRepository;
+    private final UserService userService;           // <--- add
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
@@ -27,16 +28,18 @@ public class AuthService {
     public AuthResponse register(RegisterRequest request) {
 
         if (userRepository.findByEmail(request.getEmail()).isPresent()) {
-            throw new RuntimeException("Email already in use");
+            throw new IllegalArgumentException("Email already in use");
         }
 
         User user = User.builder()
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
                 .role(request.getRole()) // CLIENT / INTERPRETER / ADMINISTRATOR
+                .isActive(true)
                 .build();
 
-        userRepository.save(user);
+        // go through service (sets createdAt etc, if you keep that logic)
+        userService.save(user);
 
         String accessToken = jwtService.generateAccessToken(
                 Map.of("role", user.getRole().name()),
@@ -57,7 +60,7 @@ public class AuthService {
         );
 
         User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
         String accessToken = jwtService.generateAccessToken(
                 Map.of("role", user.getRole().name()),
@@ -74,10 +77,10 @@ public class AuthService {
         String email = jwtService.extractUsername(refreshToken);
 
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
         if (!jwtService.isTokenValid(refreshToken, user.getEmail())) {
-            throw new RuntimeException("Invalid refresh token");
+            throw new IllegalArgumentException("Invalid refresh token");
         }
 
         String newAccessToken = jwtService.generateAccessToken(
