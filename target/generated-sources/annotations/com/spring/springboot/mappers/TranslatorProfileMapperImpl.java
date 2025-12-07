@@ -1,16 +1,16 @@
 package com.spring.springboot.mappers;
 
 import com.spring.springboot.dto.requests.TranslatorProfileRequestDTO;
-import com.spring.springboot.dto.requests.TranslatorProfileRequestUpdateDTO;
 import com.spring.springboot.dto.responses.TranslatorProfileResponseDTO;
+import com.spring.springboot.dto.updates.TranslatorProfileRequestUpdateDTO;
 import com.spring.springboot.models.TranslatorProfile;
 import javax.annotation.processing.Generated;
 import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-02T17:19:47+0900",
-    comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.9 (Eclipse Adoptium)"
+    date = "2025-12-03T21:06:19+0900",
+    comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
 public class TranslatorProfileMapperImpl implements TranslatorProfileMapper {
@@ -21,9 +21,14 @@ public class TranslatorProfileMapperImpl implements TranslatorProfileMapper {
             return null;
         }
 
-        TranslatorProfile translatorProfile = new TranslatorProfile();
+        TranslatorProfile.TranslatorProfileBuilder translatorProfile = TranslatorProfile.builder();
 
-        return translatorProfile;
+        translatorProfile.dateOfBirth( dto.getDateOfBirth() );
+        translatorProfile.isAvailabel( dto.getIsAvailabel() );
+        translatorProfile.isOnline( dto.getIsOnline() );
+        translatorProfile.levelOfKorean( dto.getLevelOfKorean() );
+
+        return translatorProfile.build();
     }
 
     @Override
@@ -32,9 +37,15 @@ public class TranslatorProfileMapperImpl implements TranslatorProfileMapper {
             return null;
         }
 
-        TranslatorProfileResponseDTO translatorProfileResponseDTO = new TranslatorProfileResponseDTO();
+        TranslatorProfileResponseDTO.TranslatorProfileResponseDTOBuilder translatorProfileResponseDTO = TranslatorProfileResponseDTO.builder();
 
-        return translatorProfileResponseDTO;
+        translatorProfileResponseDTO.id( entity.getId() );
+        translatorProfileResponseDTO.dateOfBirth( entity.getDateOfBirth() );
+        translatorProfileResponseDTO.isAvailabel( entity.getIsAvailabel() );
+        translatorProfileResponseDTO.isOnline( entity.getIsOnline() );
+        translatorProfileResponseDTO.levelOfKorean( entity.getLevelOfKorean() );
+
+        return translatorProfileResponseDTO.build();
     }
 
     @Override
@@ -43,8 +54,14 @@ public class TranslatorProfileMapperImpl implements TranslatorProfileMapper {
             return null;
         }
 
-        TranslatorProfile translatorProfile = new TranslatorProfile();
+        TranslatorProfile.TranslatorProfileBuilder translatorProfile = TranslatorProfile.builder();
 
-        return translatorProfile;
+        translatorProfile.id( dto.getId() );
+        translatorProfile.dateOfBirth( dto.getDateOfBirth() );
+        translatorProfile.isAvailabel( dto.getIsAvailabel() );
+        translatorProfile.isOnline( dto.getIsOnline() );
+        translatorProfile.levelOfKorean( dto.getLevelOfKorean() );
+
+        return translatorProfile.build();
     }
 }

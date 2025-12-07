@@ -1,16 +1,16 @@
 package com.spring.springboot.mappers;
 
 import com.spring.springboot.dto.requests.UserProfileRequestDTO;
-import com.spring.springboot.dto.requests.UserProfileRequestUpdateDTO;
 import com.spring.springboot.dto.responses.UserProfileResponseDTO;
+import com.spring.springboot.dto.updates.UserProfileRequestUpdateDTO;
 import com.spring.springboot.models.UserProfile;
 import javax.annotation.processing.Generated;
 import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-02T17:19:47+0900",
-    comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.9 (Eclipse Adoptium)"
+    date = "2025-12-03T21:06:19+0900",
+    comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
 public class UserProfileMapperImpl implements UserProfileMapper {
@@ -21,9 +21,11 @@ public class UserProfileMapperImpl implements UserProfileMapper {
             return null;
         }
 
-        UserProfile userProfile = new UserProfile();
+        UserProfile.UserProfileBuilder userProfile = UserProfile.builder();
 
-        return userProfile;
+        userProfile.isFreeCallMade( profile.getIsFreeCallMade() );
+
+        return userProfile.build();
     }
 
     @Override
@@ -32,9 +34,12 @@ public class UserProfileMapperImpl implements UserProfileMapper {
             return null;
         }
 
-        UserProfile userProfile = new UserProfile();
+        UserProfile.UserProfileBuilder userProfile = UserProfile.builder();
 
-        return userProfile;
+        userProfile.id( profile.getId() );
+        userProfile.isFreeCallMade( profile.getIsFreeCallMade() );
+
+        return userProfile.build();
     }
 
     @Override
@@ -43,8 +48,11 @@ public class UserProfileMapperImpl implements UserProfileMapper {
             return null;
         }
 
-        UserProfileResponseDTO userProfileResponseDTO = new UserProfileResponseDTO();
+        UserProfileResponseDTO.UserProfileResponseDTOBuilder userProfileResponseDTO = UserProfileResponseDTO.builder();
 
-        return userProfileResponseDTO;
+        userProfileResponseDTO.id( userProfile.getId() );
+        userProfileResponseDTO.isFreeCallMade( userProfile.getIsFreeCallMade() );
+
+        return userProfileResponseDTO.build();
     }
 }

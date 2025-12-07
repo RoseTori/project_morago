@@ -1,5 +1,9 @@
 package com.spring.springboot.dto.responses;
 
+import com.spring.springboot.models.TranslatorProfile;
+import com.spring.springboot.models.UserProfile;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -21,4 +25,6 @@ public class UserResponeDTO {
     private Integer totalRatings;
     private Boolean isActive;
     private Boolean isDebtor;
+    private TranslatorProfile translatorProfile;
+    private UserProfile userProfile;
 }

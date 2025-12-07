@@ -1,14 +1,14 @@
 package com.spring.springboot.controllers;
 
 import com.spring.springboot.dto.requests.UserProfileRequestDTO;
-import com.spring.springboot.dto.requests.UserProfileRequestUpdateDTO;
+import com.spring.springboot.dto.updates.UserProfileRequestUpdateDTO;
 import com.spring.springboot.dto.responses.UserProfileResponseDTO;
 import com.spring.springboot.mappers.UserProfileMapper;
 import com.spring.springboot.models.User;
 import com.spring.springboot.models.UserProfile;
-import com.spring.springboot.repositories.UserProfileRepository;
-import com.spring.springboot.services.UserProfileService;
-import com.spring.springboot.services.UserService;
+import com.spring.springboot.services.interfaces.UserProfileService;
+import com.spring.springboot.services.interfaces.UserService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,19 +18,11 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/profiles/user")
+@RequiredArgsConstructor
 public class UserProfleController {
     private UserProfileMapper userProfileMapper;
     private UserService userService;
     private UserProfileService userProfileService;
-
-    public UserProfleController(
-                                UserProfileMapper userProfileMapper,
-                                UserService userService,
-                                UserProfileService userProfileService) {
-        this.userProfileMapper = userProfileMapper;
-        this.userService = userService;
-        this.userProfileService = userProfileService;
-    }
 
     @PostMapping(path = "/user/{userId}")
     public ResponseEntity<UserProfileResponseDTO> create(@RequestBody UserProfileRequestDTO userProfile,
