@@ -9,6 +9,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -27,4 +29,6 @@ public class UserResponeDTO {
     private Boolean isDebtor;
     private TranslatorProfile translatorProfile;
     private UserProfile userProfile;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }

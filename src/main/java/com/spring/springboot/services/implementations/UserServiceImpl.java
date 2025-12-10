@@ -1,15 +1,20 @@
 package com.spring.springboot.services.implementations;
 
+import com.spring.springboot.dto.filters.UserFilterDTO;
+import com.spring.springboot.dto.responses.FileResponseDTO;
 import com.spring.springboot.dto.responses.UserResponeDTO;
 import com.spring.springboot.mappers.UserMapper;
+import com.spring.springboot.models.File;
 import com.spring.springboot.models.TranslatorProfile;
 import com.spring.springboot.models.User;
 import com.spring.springboot.models.UserProfile;
+import com.spring.springboot.repositories.Specifications.UserSpecification;
 import com.spring.springboot.repositories.UserRepository;
 import com.spring.springboot.services.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,10 +43,19 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional(readOnly = true)
-    public Page<UserResponeDTO> findAll(Pageable pageable) {
-        Page<User> userPage = userRepository.findAll(pageable);
+    public Page<UserResponeDTO> findAllFilter(UserFilterDTO filters, Pageable pageable) {
 
+        Specification<User> userSpec = UserSpecification.build(filters);
+        Page<User> userPage = userRepository.findAll(userSpec, pageable);
         return userPage.map(userMapper::toResponseDTO);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<UserResponeDTO> findAll(Pageable pageable) {
+        Page<User> files = userRepository.findAll(pageable);
+
+        return files.map(userMapper::toResponseDTO);
     }
 
     @Override

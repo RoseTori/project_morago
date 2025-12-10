@@ -21,10 +21,10 @@ public class Rating extends BaseEntity {
     private BigDecimal grade;
 
     @ManyToOne
-    @JoinColumn(name = "who_user_id")
+    @JoinColumn(name = "rater_id")
     private User rater;
 
     @ManyToOne
-    @JoinColumn(name = "to_whom_user_id")
+    @JoinColumn(name = "rated_id")
     private User rated;
 }

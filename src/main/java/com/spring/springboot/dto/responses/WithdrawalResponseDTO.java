@@ -10,6 +10,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -22,4 +24,6 @@ public class WithdrawalResponseDTO {
     private BigDecimal sum;
     private String status;
     private User user;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }

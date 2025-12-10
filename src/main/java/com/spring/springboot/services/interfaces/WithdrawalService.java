@@ -1,5 +1,6 @@
 package com.spring.springboot.services.interfaces;
 
+import com.spring.springboot.dto.filters.WithdrawalFilterDTO;
 import com.spring.springboot.dto.responses.WithdrawalResponseDTO;
 import com.spring.springboot.models.Withdrawal;
 import org.springframework.data.domain.Page;
@@ -13,7 +14,7 @@ public interface WithdrawalService {
 
     Withdrawal save(Withdrawal withdrawal);
 
-    Page<WithdrawalResponseDTO> findAll(Pageable pageable);
+    Page<WithdrawalResponseDTO> findAll(WithdrawalFilterDTO dto, Pageable pageable);
 
     Optional<Withdrawal> findOne(Long id);
 
@@ -21,5 +22,4 @@ public interface WithdrawalService {
 
     void delete(Long id);
 
-    Page<WithdrawalResponseDTO> findAllByUserId(Long userId, Pageable pageable);
 }

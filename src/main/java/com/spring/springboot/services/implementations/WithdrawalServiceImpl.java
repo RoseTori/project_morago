@@ -1,16 +1,24 @@
 package com.spring.springboot.services.implementations;
 
+import com.spring.springboot.dto.filters.DepositFilterDTO;
+import com.spring.springboot.dto.filters.WithdrawalFilterDTO;
+import com.spring.springboot.dto.responses.DepositResponseDTO;
 import com.spring.springboot.dto.responses.WithdrawalResponseDTO;
 import com.spring.springboot.mappers.WithdrawalMapper;
+import com.spring.springboot.models.Deposit;
 import com.spring.springboot.models.User;
 import com.spring.springboot.models.Withdrawal;
+import com.spring.springboot.repositories.Specifications.UserSpecification;
+import com.spring.springboot.repositories.Specifications.WithdrawalSpecification;
 import com.spring.springboot.repositories.UserRepository;
 import com.spring.springboot.repositories.WithdrawalRepository;
 import com.spring.springboot.services.interfaces.WithdrawalService;
 import lombok.RequiredArgsConstructor;
+import lombok.With;
 import org.springdoc.api.OpenApiResourceNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -51,9 +59,11 @@ public class WithdrawalServiceImpl implements WithdrawalService {
     }
 
     @Override
-    public Page<WithdrawalResponseDTO> findAll(Pageable pageable) {
-        Page<Withdrawal> withdrawalPage = withdrawalRepository.findAll(pageable);
-        return withdrawalPage.map(withdrawalMapper::toResponseDTO);
+    @Transactional(readOnly = true)
+    public Page<WithdrawalResponseDTO> findAll(WithdrawalFilterDTO filters, Pageable pageable) {
+        Specification<Withdrawal> withdrawalSpec = WithdrawalSpecification.build(filters);
+        Page<Withdrawal> page = withdrawalRepository.findAll(withdrawalSpec, pageable);
+        return page.map(withdrawalMapper::toResponseDTO);
     }
 
     @Override
@@ -61,11 +71,6 @@ public class WithdrawalServiceImpl implements WithdrawalService {
         return withdrawalRepository.findById(id);
     }
 
-    @Override
-    public Page<WithdrawalResponseDTO> findAllByUserId(Long userId, Pageable pageable) {
-        Page<Withdrawal> withdrawalPage = withdrawalRepository.findAllByUserId(userId, pageable);
-        return withdrawalPage.map(withdrawalMapper::toResponseDTO);
-    }
 
     @Override
     public boolean isExists(Long id) {

@@ -1,6 +1,8 @@
 package com.spring.springboot.controllers;
 
+import com.spring.springboot.dto.filters.WithdrawalFilterDTO;
 import com.spring.springboot.dto.requests.WithdrawalRequestDTO;
+import com.spring.springboot.dto.responses.WithdrawalResponseDTO;
 import com.spring.springboot.dto.responses.WithdrawalResponseDTO;
 import com.spring.springboot.dto.updates.WithdrawalRequestUpdateDTO;
 import com.spring.springboot.mappers.WithdrawalMapper;
@@ -9,10 +11,12 @@ import com.spring.springboot.services.interfaces.WithdrawalService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @RestController
@@ -35,15 +39,22 @@ public class WithdrawalController {
     }
 
     @GetMapping(path = "/")
-    public ResponseEntity<Page<WithdrawalResponseDTO>> listAllWithdrawals(Pageable pageable) {
-        Page<WithdrawalResponseDTO> withdrawalDTO = withdrawalService.findAll(pageable);
-        return new ResponseEntity<>(withdrawalDTO, HttpStatus.OK);
-    }
+    public ResponseEntity<Page<WithdrawalResponseDTO>> listAllDeposits(
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fromDate,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime toDate,
+            @RequestParam(required = false) Long userId,
+            Pageable pageable) {
 
-    @GetMapping(path = "/user/{userId}")
-    public ResponseEntity<Page<WithdrawalResponseDTO>> listWithdrawalsForUser(@PathVariable("userId") Long userId, Pageable pageable) {
-        Page<WithdrawalResponseDTO> withdrawalDTO = withdrawalService.findAllByUserId(userId, pageable);
-        return new ResponseEntity<>(withdrawalDTO, HttpStatus.OK);
+        WithdrawalFilterDTO filters = WithdrawalFilterDTO.builder()
+                .status(status)
+                .fromDate(fromDate)
+                .toDate(toDate)
+                .userId(userId)
+                .build();
+
+        Page<WithdrawalResponseDTO> response = withdrawalService.findAll(filters, pageable);
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
     @GetMapping(path = "/{id}")

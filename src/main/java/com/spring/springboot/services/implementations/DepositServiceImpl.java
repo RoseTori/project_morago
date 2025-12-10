@@ -1,17 +1,20 @@
 package com.spring.springboot.services.implementations;
 
+import com.spring.springboot.dto.filters.DepositFilterDTO;
 import com.spring.springboot.dto.requests.DepositRequestDTO;
 import com.spring.springboot.dto.responses.DepositResponseDTO;
 import com.spring.springboot.mappers.DepositMapper;
 import com.spring.springboot.models.Deposit;
 import com.spring.springboot.models.User;
 import com.spring.springboot.repositories.DepositRepository;
+import com.spring.springboot.repositories.Specifications.DepositSpecification;
 import com.spring.springboot.repositories.UserRepository;
 import com.spring.springboot.services.interfaces.DepositService;
 import lombok.RequiredArgsConstructor;
 import org.springdoc.api.OpenApiResourceNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -53,20 +56,19 @@ public class DepositServiceImpl implements DepositService {
     }
 
     @Override
-    public Page<DepositResponseDTO> findAll(Pageable pageable) {
-        Page<Deposit> depositPage = depositRepository.findAll(pageable);
+    @Transactional(readOnly = true)
+    public Page<DepositResponseDTO> findAll(DepositFilterDTO filters, Pageable pageable) {
+
+        Specification<Deposit> depositSpec = DepositSpecification.build(filters);
+
+        Page<Deposit> depositPage = depositRepository.findAll(depositSpec, pageable);
+
         return depositPage.map(depositMapper::toResponseDTO);
     }
 
     @Override
     public Optional<Deposit> findOne(Long id) {
         return depositRepository.findById(id);
-    }
-
-    @Override
-    public Page<DepositResponseDTO> findAllByUserId(Long userId, Pageable pageable) {
-        Page<Deposit> depositPage = depositRepository.findAllByUserId(userId, pageable);
-        return depositPage.map(depositMapper::toResponseDTO);
     }
 
     @Override

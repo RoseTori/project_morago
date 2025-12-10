@@ -1,5 +1,6 @@
 package com.spring.springboot.controllers;
 
+import com.spring.springboot.dto.filters.NotificationFilterDTO;
 import com.spring.springboot.dto.requests.NotificationRequestDTO;
 import com.spring.springboot.dto.responses.NotificationResponseDTO;
 import com.spring.springboot.dto.updates.NotificationRequestUpdateDTO;
@@ -9,10 +10,12 @@ import com.spring.springboot.services.interfaces.NotificationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @RestController
@@ -35,15 +38,20 @@ public class NotificationController {
     }
 
     @GetMapping(path = "/")
-    public ResponseEntity<Page<NotificationResponseDTO>> listAllNotifications(Pageable pageable) {
-        Page<NotificationResponseDTO> notificationDTO = notificationService.findAll(pageable);
-        return new ResponseEntity<>(notificationDTO, HttpStatus.OK);
-    }
+    public ResponseEntity<Page<NotificationResponseDTO>> listAllNotifications(
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fromDate,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime toDate,
+            @RequestParam(required = false) Long userId,
+            Pageable pageable) {
 
-    @GetMapping(path = "/user/{userId}")
-    public ResponseEntity<Page<NotificationResponseDTO>> listNotificationsForUser(@PathVariable("userId") Long userId, Pageable pageable) {
-        Page<NotificationResponseDTO> notificationDTO = notificationService.findAllByUserId(userId, pageable);
-        return new ResponseEntity<>(notificationDTO, HttpStatus.OK);
+        NotificationFilterDTO filters = NotificationFilterDTO.builder()
+                .fromDate(fromDate)
+                .toDate(toDate)
+                .userId(userId)
+                .build();
+
+        Page<NotificationResponseDTO> response = notificationService.findAll(filters, pageable);
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
     @GetMapping(path = "/{id}")

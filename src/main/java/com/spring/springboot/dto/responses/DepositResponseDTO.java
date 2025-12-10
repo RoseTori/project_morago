@@ -8,6 +8,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Data
 @AllArgsConstructor
@@ -19,4 +20,6 @@ public class DepositResponseDTO {
     private BigDecimal won;
     private String status;
     private UserResponeDTO user;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }

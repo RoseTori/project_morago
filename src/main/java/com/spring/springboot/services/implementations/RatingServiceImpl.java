@@ -1,16 +1,19 @@
 package com.spring.springboot.services.implementations;
 
+import com.spring.springboot.dto.filters.RatingFilterDTO;
 import com.spring.springboot.dto.responses.RatingResponseDTO;
 import com.spring.springboot.mappers.RatingMapper;
 import com.spring.springboot.models.Rating;
 import com.spring.springboot.models.User;
 import com.spring.springboot.repositories.RatingRepository;
+import com.spring.springboot.repositories.Specifications.RatingSpecification;
 import com.spring.springboot.repositories.UserRepository;
 import com.spring.springboot.services.interfaces.RatingService;
 import lombok.RequiredArgsConstructor;
 import org.springdoc.api.OpenApiResourceNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -58,9 +61,10 @@ public class RatingServiceImpl implements RatingService {
     }
 
     @Override
-    public Page<RatingResponseDTO> findAll(Pageable pageable) {
-        Page<Rating> ratingPage = ratingRepository.findAll(pageable);
-        return ratingPage.map(ratingMapper::toResponseDTO);
+    public Page<RatingResponseDTO> findAll(RatingFilterDTO filters, Pageable pageable) {
+        Specification<Rating> spec = RatingSpecification.build(filters);
+        Page<Rating> ratings = ratingRepository.findAll(spec, pageable);
+        return ratings.map(ratingMapper::toResponseDTO);
     }
 
     @Override

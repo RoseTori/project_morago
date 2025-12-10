@@ -1,5 +1,6 @@
 package com.spring.springboot.services.interfaces;
 
+import com.spring.springboot.dto.filters.RatingFilterDTO;
 import com.spring.springboot.dto.responses.RatingResponseDTO;
 import com.spring.springboot.models.Rating;
 import org.springframework.data.domain.Page;
@@ -14,7 +15,7 @@ public interface RatingService {
 
     Optional<Rating> findOne(Long id);
 
-    Page<RatingResponseDTO> findAll(Pageable pageable);
+    Page<RatingResponseDTO> findAll(RatingFilterDTO filter, Pageable pageable);
 
     boolean isExists(Long id);
 

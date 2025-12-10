@@ -1,5 +1,6 @@
 package com.spring.springboot.controllers;
 
+import com.spring.springboot.dto.filters.RatingFilterDTO;
 import com.spring.springboot.dto.requests.RatingRequestDTO;
 import com.spring.springboot.dto.responses.RatingResponseDTO;
 import com.spring.springboot.dto.updates.RatingRequestUpdateDTO;
@@ -9,10 +10,13 @@ import com.spring.springboot.services.interfaces.RatingService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @RestController
@@ -34,9 +38,25 @@ public class RatingController {
     }
 
     @GetMapping(path = "/")
-    public ResponseEntity<Page<RatingResponseDTO>> listRatings(Pageable pageable) {
-        Page<RatingResponseDTO> ratingDTO = ratingService.findAll(pageable);
-        return new ResponseEntity<>(ratingDTO, HttpStatus.OK);
+    public ResponseEntity<Page<RatingResponseDTO>> listRatings(
+            @RequestParam(required = false) Long raterId,
+            @RequestParam(required = false) Long ratedId,
+            @RequestParam(required = false) BigDecimal minGrade,
+            @RequestParam(required = false) BigDecimal maxGrade,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fromDate,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime toDate,
+            Pageable pageable) {
+
+        RatingFilterDTO filters = RatingFilterDTO.builder()
+                .raterId(raterId)
+                .ratedId(ratedId)
+                .minGrade(minGrade)
+                .maxGrade(maxGrade)
+                .fromDate(fromDate)
+                .toDate(toDate)
+                .build();
+        Page<RatingResponseDTO> responseDTO = ratingService.findAll(filters, pageable);
+        return new ResponseEntity<>(responseDTO, HttpStatus.OK);
     }
 
     @GetMapping(path = "/rated/{ratedId}")
