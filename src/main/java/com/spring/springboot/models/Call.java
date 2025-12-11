@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Entity
 @Getter
@@ -17,8 +18,19 @@ public class Call extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "call_status")
+    private CallStatus callStatus;
+
+    @Column(name = "start_time")
+    private LocalDateTime startTime;
+
+    @Column(name = "end_time")
+    private LocalDateTime endTime;
+
     private Integer duration;
-    private Boolean status;
+
+
     @Column(precision = 10, scale = 2)
     private BigDecimal sum;
     @Column(name = "translator_has_rated")
@@ -27,8 +39,6 @@ public class Call extends BaseEntity {
     private Boolean userHasRated;
     @Column(name = "channel_name")
     private String channelName;
-    @Column(name = "call_status")
-    private Integer callStatus;
     @Column(name = "is_end_call")
     private Boolean isEndCall;
 
