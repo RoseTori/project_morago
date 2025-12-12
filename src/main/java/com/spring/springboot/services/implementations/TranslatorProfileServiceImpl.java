@@ -3,6 +3,7 @@ package com.spring.springboot.services.implementations;
 import com.spring.springboot.models.TranslatorProfile;
 import com.spring.springboot.repositories.TranslatorProfileRepository;
 import com.spring.springboot.services.interfaces.TranslatorProfileService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,13 +14,11 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 @Service
+@RequiredArgsConstructor
 public class TranslatorProfileServiceImpl implements TranslatorProfileService {
 
-    TranslatorProfileRepository translatorProfileRepository;
+    private final TranslatorProfileRepository translatorProfileRepository;
 
-    public TranslatorProfileServiceImpl(TranslatorProfileRepository translatorProfileRepository) {
-        this.translatorProfileRepository = translatorProfileRepository;
-    }
 
     @Override
     public TranslatorProfile save(TranslatorProfile profile) {

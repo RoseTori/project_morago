@@ -18,22 +18,27 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class DepositServiceImpl implements DepositService {
-    DepositMapper depositMapper;
-    DepositRepository depositRepository;
-    UserRepository userRepository;
+    private final DepositMapper depositMapper;
+    private final DepositRepository depositRepository;
+    private final UserRepository userRepository;
 
     @Override
     @Transactional
     public Deposit save(Deposit deposit, Long userId) {
-        User user = userRepository.findById(userId)
+        User user = userRepository.findByIdWithLock(userId)
                 .orElseThrow(() -> new OpenApiResourceNotFoundException("User not found with id: " + userId));
 
+        BigDecimal depositAmount = deposit.getWon();
+        BigDecimal newBalance = user.getBalance().add(depositAmount);
+
+        user.setBalance(newBalance);
         deposit.setUser(user);
         if (deposit.getCreatedAt() == null) {
             deposit.setCreatedAt(LocalDateTime.now());

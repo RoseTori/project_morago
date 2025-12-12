@@ -3,6 +3,7 @@ package com.spring.springboot.services.implementations;
 import com.spring.springboot.models.UserProfile;
 import com.spring.springboot.repositories.UserProfileRepository;
 import com.spring.springboot.services.interfaces.UserProfileService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,13 +15,10 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 @Service
+@RequiredArgsConstructor
 public class UserProfileServiceImpl implements UserProfileService {
 
-    UserProfileRepository userProfileRepository;
-
-    public UserProfileServiceImpl(UserProfileRepository userProfileRepository) {
-        this.userProfileRepository = userProfileRepository;
-    }
+    private final UserProfileRepository userProfileRepository;
 
     @Override
     public UserProfile save(UserProfile profile) {

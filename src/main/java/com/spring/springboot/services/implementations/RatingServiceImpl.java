@@ -23,9 +23,9 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 public class RatingServiceImpl implements RatingService {
-    private RatingMapper ratingMapper;
-    private RatingRepository ratingRepository;
-    private UserRepository userRepository;
+    private final RatingMapper ratingMapper;
+    private final RatingRepository ratingRepository;
+    private final UserRepository userRepository;
 
 
     @Override

@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Builder
 @Table(name = "calls")
+@Data
 public class Call extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

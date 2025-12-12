@@ -4,6 +4,7 @@ import com.spring.springboot.dto.filters.DepositFilterDTO;
 import com.spring.springboot.dto.filters.WithdrawalFilterDTO;
 import com.spring.springboot.dto.responses.DepositResponseDTO;
 import com.spring.springboot.dto.responses.WithdrawalResponseDTO;
+import com.spring.springboot.exceptions.InsufficientBalanceException;
 import com.spring.springboot.mappers.WithdrawalMapper;
 import com.spring.springboot.models.Deposit;
 import com.spring.springboot.models.User;
@@ -22,21 +23,36 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class WithdrawalServiceImpl implements WithdrawalService {
-    private WithdrawalRepository  withdrawalRepository;
-    private UserRepository userRepository;
-    private WithdrawalMapper  withdrawalMapper;
+    private final WithdrawalRepository  withdrawalRepository;
+    private final UserRepository userRepository;
+    private final WithdrawalMapper  withdrawalMapper;
 
     @Override
     @Transactional
     public Withdrawal save(Withdrawal withdrawal, Long userId) {
-        User user = userRepository.findById(userId)
+        User user = userRepository.findByIdWithLock(userId)
                 .orElseThrow(() -> new OpenApiResourceNotFoundException("User not found with id: " + userId));
+
+        BigDecimal withdrawalAmount = withdrawal.getSum();
+        BigDecimal currentBalance = user.getBalance();
+
+        if (currentBalance.compareTo(withdrawalAmount) < 0 ) {
+            throw new InsufficientBalanceException(
+                    "Insufficient balance. User ID: " + userId + ", Aviable Balance: " + currentBalance + ", Required: " + withdrawalAmount
+            );
+        }
+
+        BigDecimal newBalance = currentBalance.subtract(withdrawalAmount);
+
+        user.setBalance(newBalance);
+        userRepository.save(user);
 
         withdrawal.setUser(user);
         if (withdrawal.getCreatedAt() == null) {

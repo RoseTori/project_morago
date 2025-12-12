@@ -33,10 +33,10 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
-    private UserService userService;
-    private UserMapper userMapper;
-    private TranslatorProfileService translatorProfileService;
-    private UserProfileService userProfileService;
+    private final UserService userService;
+    private final UserMapper userMapper;
+    private final TranslatorProfileService translatorProfileService;
+    private final UserProfileService userProfileService;
 
 
     @PostMapping(path = "/")

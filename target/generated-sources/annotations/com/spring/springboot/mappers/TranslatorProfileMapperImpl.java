@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-03T21:06:19+0900",
+    date = "2025-12-12T19:02:00+0900",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
@@ -21,14 +21,9 @@ public class TranslatorProfileMapperImpl implements TranslatorProfileMapper {
             return null;
         }
 
-        TranslatorProfile.TranslatorProfileBuilder translatorProfile = TranslatorProfile.builder();
+        TranslatorProfile translatorProfile = new TranslatorProfile();
 
-        translatorProfile.dateOfBirth( dto.getDateOfBirth() );
-        translatorProfile.isAvailabel( dto.getIsAvailabel() );
-        translatorProfile.isOnline( dto.getIsOnline() );
-        translatorProfile.levelOfKorean( dto.getLevelOfKorean() );
-
-        return translatorProfile.build();
+        return translatorProfile;
     }
 
     @Override
@@ -37,15 +32,9 @@ public class TranslatorProfileMapperImpl implements TranslatorProfileMapper {
             return null;
         }
 
-        TranslatorProfileResponseDTO.TranslatorProfileResponseDTOBuilder translatorProfileResponseDTO = TranslatorProfileResponseDTO.builder();
+        TranslatorProfileResponseDTO translatorProfileResponseDTO = new TranslatorProfileResponseDTO();
 
-        translatorProfileResponseDTO.id( entity.getId() );
-        translatorProfileResponseDTO.dateOfBirth( entity.getDateOfBirth() );
-        translatorProfileResponseDTO.isAvailabel( entity.getIsAvailabel() );
-        translatorProfileResponseDTO.isOnline( entity.getIsOnline() );
-        translatorProfileResponseDTO.levelOfKorean( entity.getLevelOfKorean() );
-
-        return translatorProfileResponseDTO.build();
+        return translatorProfileResponseDTO;
     }
 
     @Override
@@ -54,14 +43,8 @@ public class TranslatorProfileMapperImpl implements TranslatorProfileMapper {
             return null;
         }
 
-        TranslatorProfile.TranslatorProfileBuilder translatorProfile = TranslatorProfile.builder();
+        TranslatorProfile translatorProfile = new TranslatorProfile();
 
-        translatorProfile.id( dto.getId() );
-        translatorProfile.dateOfBirth( dto.getDateOfBirth() );
-        translatorProfile.isAvailabel( dto.getIsAvailabel() );
-        translatorProfile.isOnline( dto.getIsOnline() );
-        translatorProfile.levelOfKorean( dto.getLevelOfKorean() );
-
-        return translatorProfile.build();
+        return translatorProfile;
     }
 }

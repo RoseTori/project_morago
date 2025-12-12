@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-07T21:01:56+0900",
+    date = "2025-12-12T19:02:00+0900",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
@@ -21,11 +21,9 @@ public class PasswordResetMapperImpl implements PasswordResetMapper {
             return null;
         }
 
-        PasswordReset.PasswordResetBuilder passwordReset = PasswordReset.builder();
+        PasswordReset passwordReset = new PasswordReset();
 
-        passwordReset.phone( dto.getPhone() );
-
-        return passwordReset.build();
+        return passwordReset;
     }
 
     @Override
@@ -34,12 +32,9 @@ public class PasswordResetMapperImpl implements PasswordResetMapper {
             return null;
         }
 
-        PasswordReset.PasswordResetBuilder passwordReset = PasswordReset.builder();
+        PasswordReset passwordReset = new PasswordReset();
 
-        passwordReset.phone( dto.getPhone() );
-        passwordReset.resetCode( dto.getResetCode() );
-
-        return passwordReset.build();
+        return passwordReset;
     }
 
     @Override
@@ -48,13 +43,8 @@ public class PasswordResetMapperImpl implements PasswordResetMapper {
             return null;
         }
 
-        PasswordResetResponseDTO.PasswordResetResponseDTOBuilder passwordResetResponseDTO = PasswordResetResponseDTO.builder();
+        PasswordResetResponseDTO passwordResetResponseDTO = new PasswordResetResponseDTO();
 
-        passwordResetResponseDTO.id( passwordReset.getId() );
-        passwordResetResponseDTO.phone( passwordReset.getPhone() );
-        passwordResetResponseDTO.token( passwordReset.getToken() );
-        passwordResetResponseDTO.resetCode( passwordReset.getResetCode() );
-
-        return passwordResetResponseDTO.build();
+        return passwordResetResponseDTO;
     }
 }

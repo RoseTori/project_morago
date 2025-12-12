@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-03T21:06:19+0900",
+    date = "2025-12-12T19:02:00+0900",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
@@ -21,15 +21,9 @@ public class UserMapperImpl implements UserMapper {
             return null;
         }
 
-        User.UserBuilder user = User.builder();
+        User user = new User();
 
-        user.email( userRequestDTO.getEmail() );
-        user.phone( userRequestDTO.getPhone() );
-        user.password( userRequestDTO.getPassword() );
-        user.firstName( userRequestDTO.getFirstName() );
-        user.lastName( userRequestDTO.getLastName() );
-
-        return user.build();
+        return user;
     }
 
     @Override
@@ -38,15 +32,9 @@ public class UserMapperImpl implements UserMapper {
             return null;
         }
 
-        User.UserBuilder user = User.builder();
+        User user = new User();
 
-        user.id( userRequestUpdateDTO.getId() );
-        user.email( userRequestUpdateDTO.getEmail() );
-        user.phone( userRequestUpdateDTO.getPhone() );
-        user.firstName( userRequestUpdateDTO.getFirstName() );
-        user.lastName( userRequestUpdateDTO.getLastName() );
-
-        return user.build();
+        return user;
     }
 
     @Override
@@ -55,22 +43,8 @@ public class UserMapperImpl implements UserMapper {
             return null;
         }
 
-        UserResponeDTO.UserResponeDTOBuilder userResponeDTO = UserResponeDTO.builder();
+        UserResponeDTO userResponeDTO = new UserResponeDTO();
 
-        userResponeDTO.id( user.getId() );
-        userResponeDTO.email( user.getEmail() );
-        userResponeDTO.phone( user.getPhone() );
-        userResponeDTO.password( user.getPassword() );
-        userResponeDTO.firstName( user.getFirstName() );
-        userResponeDTO.lastName( user.getLastName() );
-        userResponeDTO.balance( user.getBalance() );
-        userResponeDTO.ratings( user.getRatings() );
-        userResponeDTO.totalRatings( user.getTotalRatings() );
-        userResponeDTO.isActive( user.getIsActive() );
-        userResponeDTO.isDebtor( user.getIsDebtor() );
-        userResponeDTO.translatorProfile( user.getTranslatorProfile() );
-        userResponeDTO.userProfile( user.getUserProfile() );
-
-        return userResponeDTO.build();
+        return userResponeDTO;
     }
 }

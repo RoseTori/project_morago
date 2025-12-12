@@ -19,8 +19,8 @@ import java.util.Optional;
 @RequestMapping("/api/files")
 @RequiredArgsConstructor
 public class FileController {
-    private FileService fileService;
-    private FileMapper fileMapper;
+    private final FileService fileService;
+    private final FileMapper fileMapper;
 
     @PostMapping(path = "/")
     public ResponseEntity<FileResponseDTO> save(@RequestBody FileRequestDTO fileRequestDTO) {
