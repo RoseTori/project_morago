@@ -16,8 +16,8 @@ import java.util.Optional;
 @Service
 public class FileServiceImpl implements FileService {
 
-    FileRepository fileRepository;
-    FileMapper fileMapper;
+    private final FileRepository fileRepository;
+    private final FileMapper fileMapper;
 
     public FileServiceImpl(FileRepository fileRepository, FileMapper fileMapper) {
         this.fileRepository = fileRepository;

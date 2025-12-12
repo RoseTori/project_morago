@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-07T21:01:56+0900",
+    date = "2025-12-12T19:01:59+0900",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
@@ -21,15 +21,9 @@ public class WithdrawalMapperImpl implements WithdrawalMapper {
             return null;
         }
 
-        Withdrawal.WithdrawalBuilder withdrawal = Withdrawal.builder();
+        Withdrawal withdrawal = new Withdrawal();
 
-        withdrawal.accountNumber( dto.getAccountNumber() );
-        withdrawal.accountHolder( dto.getAccountHolder() );
-        withdrawal.nameOfBank( dto.getNameOfBank() );
-        withdrawal.sum( dto.getSum() );
-        withdrawal.status( dto.getStatus() );
-
-        return withdrawal.build();
+        return withdrawal;
     }
 
     @Override
@@ -38,17 +32,9 @@ public class WithdrawalMapperImpl implements WithdrawalMapper {
             return null;
         }
 
-        Withdrawal.WithdrawalBuilder withdrawal = Withdrawal.builder();
+        Withdrawal withdrawal = new Withdrawal();
 
-        withdrawal.id( dto.getId() );
-        withdrawal.accountNumber( dto.getAccountNumber() );
-        withdrawal.accountHolder( dto.getAccountHolder() );
-        withdrawal.nameOfBank( dto.getNameOfBank() );
-        withdrawal.sum( dto.getSum() );
-        withdrawal.status( dto.getStatus() );
-        withdrawal.user( dto.getUser() );
-
-        return withdrawal.build();
+        return withdrawal;
     }
 
     @Override
@@ -57,16 +43,8 @@ public class WithdrawalMapperImpl implements WithdrawalMapper {
             return null;
         }
 
-        WithdrawalResponseDTO.WithdrawalResponseDTOBuilder withdrawalResponseDTO = WithdrawalResponseDTO.builder();
+        WithdrawalResponseDTO withdrawalResponseDTO = new WithdrawalResponseDTO();
 
-        withdrawalResponseDTO.id( entity.getId() );
-        withdrawalResponseDTO.accountNumber( entity.getAccountNumber() );
-        withdrawalResponseDTO.accountHolder( entity.getAccountHolder() );
-        withdrawalResponseDTO.nameOfBank( entity.getNameOfBank() );
-        withdrawalResponseDTO.sum( entity.getSum() );
-        withdrawalResponseDTO.status( entity.getStatus() );
-        withdrawalResponseDTO.user( entity.getUser() );
-
-        return withdrawalResponseDTO.build();
+        return withdrawalResponseDTO;
     }
 }

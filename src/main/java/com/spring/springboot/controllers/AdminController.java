@@ -3,7 +3,7 @@ package com.spring.springboot.controllers;
 import com.spring.springboot.dto.responses.UserResponeDTO;
 import com.spring.springboot.models.Role;
 import com.spring.springboot.models.User;
-import com.spring.springboot.services.UserService;
+import com.spring.springboot.services.interfaces.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;

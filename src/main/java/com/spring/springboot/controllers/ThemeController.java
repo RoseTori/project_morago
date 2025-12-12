@@ -20,8 +20,8 @@ import java.util.Optional;
 @RequestMapping("/api/themes")
 @RequiredArgsConstructor
 public class ThemeController {
-    ThemeService themeService;
-    ThemeMapper themeMapper;
+    private final ThemeService themeService;
+    private final ThemeMapper themeMapper;
 
     @PostMapping(path = "/")
     public ResponseEntity<ThemeResponseDTO> create(@RequestBody ThemeRequestDTO themeRequestDTO) {

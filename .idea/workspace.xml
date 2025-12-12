@@ -4,15 +4,51 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="caf087f3-c142-4542-a0b7-2f3afe01ed27" name="Changes" comment="Added controllers for all entities">
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/CategoryController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/CategoryController.java" afterDir="false" />
+    <list default="true" id="caf087f3-c142-4542-a0b7-2f3afe01ed27" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/dto/responses/CallEventDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/exceptions/InsufficientBalanceException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/WebSocketNotificationServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/interfaces/WebSocketNotificationService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/config/WebSocketConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/config/WebSocketConfig.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/FileController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/FileController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/LanguageController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/LanguageController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/ThemeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/ThemeController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/TranslatorLanguageController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/TranslatorLanguageController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/TranslatorProfileController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/TranslatorProfileController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/UserProfleController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/UserProfleController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/dto/responses/UserResponeDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/dto/responses/UserResponeDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/Call.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/Call.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/models/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/repositories/UserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/repositories/UserRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/CallServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/CallServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/CategoryServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/CategoryServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/DepositServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/DepositServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/FileServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/FileServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/LanguageServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/LanguageServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/RatingServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/RatingServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/TranslatorLanguageServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/TranslatorLanguageServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/TranslatorProfileServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/TranslatorProfileServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/UserProfileServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/UserProfileServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/UserServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/UserServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/WithdrawalServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/WithdrawalServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/CategoryMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/CategoryMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/DebtorMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/DebtorMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/DepositMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/DepositMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/FileMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/FileMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/LanguageMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/LanguageMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/NotificationMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/NotificationMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/PasswordResetMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/PasswordResetMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/RatingMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/RatingMapperImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/ThemeMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/ThemeMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/TranslatorLanguageMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/TranslatorLanguageMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/TranslatorProfileMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/TranslatorProfileMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/UserMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/UserMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/UserProfileMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/UserProfileMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/WithdrawalMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/spring/springboot/mappers/WithdrawalMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-com.spring.springboot.SpringbootApplicationTests.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/com.spring.springboot.SpringbootApplicationTests.txt" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,6 +58,7 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Enum" />
         <option value="Interface" />
         <option value="Class" />
       </list>
@@ -30,7 +67,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="entiry_and_crud_impl" />
+        <entry key="$PROJECT_DIR$" value="feature/rest-entity-iml" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -68,7 +105,7 @@
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;Spring Boot.SpringbootApplication.executor&quot;: &quot;Run&quot;,
     &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;feature/rest-entity-iml&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;feature/filtering-calls-billing-socket&quot;,
     &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;C:/Users/lyuda/Downloads/morago_backend_nov7-dev/morago_backend_nov7&quot;,
@@ -144,7 +181,10 @@
       <workItem from="1764736360121" duration="13061000" />
       <workItem from="1764762886589" duration="3977000" />
       <workItem from="1764820048600" duration="17256000" />
-      <workItem from="1764999514838" duration="6961000" />
+      <workItem from="1764999514838" duration="7732000" />
+      <workItem from="1765338201699" duration="11171000" />
+      <workItem from="1765444660842" duration="4563000" />
+      <workItem from="1765528456482" duration="5229000" />
     </task>
     <task id="LOCAL-00001" summary="MySQL and JPA config">
       <option name="closed" value="true" />
@@ -258,7 +298,31 @@
       <option name="project" value="LOCAL" />
       <updated>1765108901419</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="Added @RequiredArgsConstructor to all controllers">
+      <option name="closed" value="true" />
+      <created>1765109099677</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1765109099677</updated>
+    </task>
+    <task id="LOCAL-00016" summary="Added API Filtering &amp; Pagination">
+      <option name="closed" value="true" />
+      <created>1765367844643</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1765367844643</updated>
+    </task>
+    <task id="LOCAL-00017" summary="Calls &amp; WebRTC Signaling">
+      <option name="closed" value="true" />
+      <created>1765448319573</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1765448319573</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -288,6 +352,9 @@
     <MESSAGE value="Added controllers for some entities#2" />
     <MESSAGE value="." />
     <MESSAGE value="Added controllers for all entities" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added controllers for all entities" />
+    <MESSAGE value="Added @RequiredArgsConstructor to all controllers" />
+    <MESSAGE value="Added API Filtering &amp; Pagination" />
+    <MESSAGE value="Calls &amp; WebRTC Signaling" />
+    <option name="LAST_COMMIT_MESSAGE" value="Calls &amp; WebRTC Signaling" />
   </component>
 </project>

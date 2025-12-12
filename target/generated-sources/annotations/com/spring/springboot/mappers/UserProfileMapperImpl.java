@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-03T21:06:19+0900",
+    date = "2025-12-12T19:02:00+0900",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
@@ -21,11 +21,9 @@ public class UserProfileMapperImpl implements UserProfileMapper {
             return null;
         }
 
-        UserProfile.UserProfileBuilder userProfile = UserProfile.builder();
+        UserProfile userProfile = new UserProfile();
 
-        userProfile.isFreeCallMade( profile.getIsFreeCallMade() );
-
-        return userProfile.build();
+        return userProfile;
     }
 
     @Override
@@ -34,12 +32,9 @@ public class UserProfileMapperImpl implements UserProfileMapper {
             return null;
         }
 
-        UserProfile.UserProfileBuilder userProfile = UserProfile.builder();
+        UserProfile userProfile = new UserProfile();
 
-        userProfile.id( profile.getId() );
-        userProfile.isFreeCallMade( profile.getIsFreeCallMade() );
-
-        return userProfile.build();
+        return userProfile;
     }
 
     @Override
@@ -48,11 +43,8 @@ public class UserProfileMapperImpl implements UserProfileMapper {
             return null;
         }
 
-        UserProfileResponseDTO.UserProfileResponseDTOBuilder userProfileResponseDTO = UserProfileResponseDTO.builder();
+        UserProfileResponseDTO userProfileResponseDTO = new UserProfileResponseDTO();
 
-        userProfileResponseDTO.id( userProfile.getId() );
-        userProfileResponseDTO.isFreeCallMade( userProfile.getIsFreeCallMade() );
-
-        return userProfileResponseDTO.build();
+        return userProfileResponseDTO;
     }
 }

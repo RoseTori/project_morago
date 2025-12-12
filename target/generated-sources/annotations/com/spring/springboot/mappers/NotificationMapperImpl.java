@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-07T21:01:56+0900",
+    date = "2025-12-12T19:02:00+0900",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
@@ -21,14 +21,9 @@ public class NotificationMapperImpl implements NotificationMapper {
             return null;
         }
 
-        Notification.NotificationBuilder notification = Notification.builder();
+        Notification notification = new Notification();
 
-        notification.title( dto.getTitle() );
-        notification.text( dto.getText() );
-        notification.date( dto.getDate() );
-        notification.time( dto.getTime() );
-
-        return notification.build();
+        return notification;
     }
 
     @Override
@@ -37,15 +32,9 @@ public class NotificationMapperImpl implements NotificationMapper {
             return null;
         }
 
-        Notification.NotificationBuilder notification = Notification.builder();
+        Notification notification = new Notification();
 
-        notification.id( dto.getId() );
-        notification.title( dto.getTitle() );
-        notification.text( dto.getText() );
-        notification.date( dto.getDate() );
-        notification.time( dto.getTime() );
-
-        return notification.build();
+        return notification;
     }
 
     @Override
@@ -54,15 +43,8 @@ public class NotificationMapperImpl implements NotificationMapper {
             return null;
         }
 
-        NotificationResponseDTO.NotificationResponseDTOBuilder notificationResponseDTO = NotificationResponseDTO.builder();
+        NotificationResponseDTO notificationResponseDTO = new NotificationResponseDTO();
 
-        notificationResponseDTO.id( entity.getId() );
-        notificationResponseDTO.title( entity.getTitle() );
-        notificationResponseDTO.text( entity.getText() );
-        notificationResponseDTO.date( entity.getDate() );
-        notificationResponseDTO.time( entity.getTime() );
-        notificationResponseDTO.user( entity.getUser() );
-
-        return notificationResponseDTO.build();
+        return notificationResponseDTO;
     }
 }

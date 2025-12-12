@@ -16,13 +16,13 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 public class TranslatorLanguageServiceImpl implements TranslatorLanguageService {
-    TranslatorLanguageService translatorLanguageService;
-    TranslatorLanguageMapper translatorLanguageMapper;
-    TranslatorLanguageRepository translatorLanguageRepository;
+
+    private final TranslatorLanguageMapper translatorLanguageMapper;
+    private final TranslatorLanguageRepository translatorLanguageRepository;
 
     @Override
     public TranslatorLanguage save(TranslatorLanguage translatorLanguage) {
-        return translatorLanguageService.save(translatorLanguage);
+        return translatorLanguageRepository.save(translatorLanguage);
     }
 
     @Override

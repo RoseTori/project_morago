@@ -5,6 +5,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -17,4 +19,6 @@ public class TranslatorProfileResponseDTO {
     private Boolean isAvailabel;
     private Boolean isOnline;
     private String levelOfKorean;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }

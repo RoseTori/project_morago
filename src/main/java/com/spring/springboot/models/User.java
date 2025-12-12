@@ -8,6 +8,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.GrantedAuthority;
 
 import java.awt.*;
+import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Arrays;
 import java.util.Collection;
@@ -30,7 +31,7 @@ public class User extends BaseEntity implements UserDetails {
     private String firstName;
     @Column(name = "last_name", length = 200)
     private String lastName;
-    private Double balance;
+    private BigDecimal balance;
     private Double ratings;
     @Column(name = "total_ratings")
     private Integer totalRatings;

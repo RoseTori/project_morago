@@ -7,6 +7,7 @@ import com.spring.springboot.controllers.dto.RefreshTokenRequest;
 import com.spring.springboot.controllers.dto.RegisterRequest;
 import com.spring.springboot.models.User;
 import com.spring.springboot.repositories.UserRepository;
+import com.spring.springboot.services.interfaces.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;

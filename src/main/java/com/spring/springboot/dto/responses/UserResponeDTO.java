@@ -9,6 +9,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -20,11 +23,13 @@ public class UserResponeDTO {
     private String password;
     private String firstName;
     private String lastName;
-    private Double balance;
+    private BigDecimal balance;
     private Double ratings;
     private Integer totalRatings;
     private Boolean isActive;
     private Boolean isDebtor;
     private TranslatorProfile translatorProfile;
     private UserProfile userProfile;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }

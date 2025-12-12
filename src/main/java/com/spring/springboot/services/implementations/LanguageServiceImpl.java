@@ -17,8 +17,8 @@ import java.util.Optional;
 @Service
 public class LanguageServiceImpl implements LanguageService {
 
-    private LanguageRepository languageRepository;
-    private LanguageMapper languageMapper;
+    private final LanguageRepository languageRepository;
+    private final LanguageMapper languageMapper;
 
     public LanguageServiceImpl(LanguageRepository languageRepository, LanguageMapper languageMapper) {
         this.languageRepository = languageRepository;

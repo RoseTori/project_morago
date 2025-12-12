@@ -1,5 +1,6 @@
 package com.spring.springboot.controllers;
 
+import com.spring.springboot.dto.filters.DepositFilterDTO;
 import com.spring.springboot.dto.requests.DepositRequestDTO;
 import com.spring.springboot.dto.responses.DepositResponseDTO;
 import com.spring.springboot.dto.updates.DepositRequestUpdateDTO;
@@ -10,10 +11,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @RestController
@@ -35,15 +38,22 @@ public class DepositController {
     }
 
     @GetMapping(path = "/")
-    public ResponseEntity<Page<DepositResponseDTO>> listAllDeposits(Pageable pageable) {
-        Page<DepositResponseDTO> depositDTO = depositService.findAll(pageable);
-        return new ResponseEntity<>(depositDTO, HttpStatus.OK);
-    }
+    public ResponseEntity<Page<DepositResponseDTO>> listAllDeposits(
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fromDate,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime toDate,
+            @RequestParam(required = false) Long userId,
+            Pageable pageable) {
 
-    @GetMapping(path = "/user/{userId}")
-    public ResponseEntity<Page<DepositResponseDTO>> listDepositsForUser(@PathVariable("userId") Long userId, Pageable pageable) {
-        Page<DepositResponseDTO> depositDTO = depositService.findAllByUserId(userId, pageable);
-        return new ResponseEntity<>(depositDTO, HttpStatus.OK);
+        DepositFilterDTO filters = DepositFilterDTO.builder()
+                .status(status)
+                .fromDate(fromDate)
+                .toDate(toDate)
+                .userId(userId)
+                .build();
+
+        Page<DepositResponseDTO> response = depositService.findAll(filters, pageable);
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
     @GetMapping(path = "/{id}")

@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-03T21:06:19+0900",
+    date = "2025-12-12T19:02:00+0900",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
@@ -21,12 +21,9 @@ public class CategoryMapperImpl implements CategoryMapper {
             return null;
         }
 
-        Category.CategoryBuilder category = Category.builder();
+        Category category = new Category();
 
-        category.name( dto.getName() );
-        category.isActive( dto.getIsActive() );
-
-        return category.build();
+        return category;
     }
 
     @Override
@@ -35,13 +32,9 @@ public class CategoryMapperImpl implements CategoryMapper {
             return null;
         }
 
-        Category.CategoryBuilder category = Category.builder();
+        Category category = new Category();
 
-        category.id( dto.getId() );
-        category.name( dto.getName() );
-        category.isActive( dto.getIsActive() );
-
-        return category.build();
+        return category;
     }
 
     @Override
@@ -50,12 +43,8 @@ public class CategoryMapperImpl implements CategoryMapper {
             return null;
         }
 
-        CategoryResponseDTO.CategoryResponseDTOBuilder categoryResponseDTO = CategoryResponseDTO.builder();
+        CategoryResponseDTO categoryResponseDTO = new CategoryResponseDTO();
 
-        categoryResponseDTO.id( category.getId() );
-        categoryResponseDTO.name( category.getName() );
-        categoryResponseDTO.isActive( category.getIsActive() );
-
-        return categoryResponseDTO.build();
+        return categoryResponseDTO;
     }
 }

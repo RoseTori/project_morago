@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-03T21:06:19+0900",
+    date = "2025-12-12T19:02:00+0900",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
@@ -21,13 +21,9 @@ public class FileMapperImpl implements FileMapper {
             return null;
         }
 
-        File.FileBuilder file = File.builder();
+        File file = new File();
 
-        file.originalTitle( dto.getOriginalTitle() );
-        file.path( dto.getPath() );
-        file.type( dto.getType() );
-
-        return file.build();
+        return file;
     }
 
     @Override
@@ -36,14 +32,9 @@ public class FileMapperImpl implements FileMapper {
             return null;
         }
 
-        File.FileBuilder file = File.builder();
+        File file = new File();
 
-        file.id( dto.getId() );
-        file.originalTitle( dto.getOriginalTitle() );
-        file.path( dto.getPath() );
-        file.type( dto.getType() );
-
-        return file.build();
+        return file;
     }
 
     @Override
@@ -52,13 +43,8 @@ public class FileMapperImpl implements FileMapper {
             return null;
         }
 
-        FileResponseDTO.FileResponseDTOBuilder fileResponseDTO = FileResponseDTO.builder();
+        FileResponseDTO fileResponseDTO = new FileResponseDTO();
 
-        fileResponseDTO.id( file.getId() );
-        fileResponseDTO.originalTitle( file.getOriginalTitle() );
-        fileResponseDTO.path( file.getPath() );
-        fileResponseDTO.type( file.getType() );
-
-        return fileResponseDTO.build();
+        return fileResponseDTO;
     }
 }

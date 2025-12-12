@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-07T21:01:56+0900",
+    date = "2025-12-12T19:02:00+0900",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
@@ -22,13 +22,9 @@ public class DebtorMapperImpl implements DebtorMapper {
             return null;
         }
 
-        Debtor.DebtorBuilder debtor = Debtor.builder();
+        Debtor debtor = new Debtor();
 
-        debtor.accountHolder( dto.getAccountHolder() );
-        debtor.nameOfBank( dto.getNameOfBank() );
-        debtor.isPaid( dto.getIsPaid() );
-
-        return debtor.build();
+        return debtor;
     }
 
     @Override
@@ -37,14 +33,9 @@ public class DebtorMapperImpl implements DebtorMapper {
             return null;
         }
 
-        Debtor.DebtorBuilder debtor = Debtor.builder();
+        Debtor debtor = new Debtor();
 
-        debtor.id( dto.getId() );
-        debtor.accountHolder( dto.getAccountHolder() );
-        debtor.nameOfBank( dto.getNameOfBank() );
-        debtor.isPaid( dto.getIsPaid() );
-
-        return debtor.build();
+        return debtor;
     }
 
     @Override
@@ -53,15 +44,9 @@ public class DebtorMapperImpl implements DebtorMapper {
             return null;
         }
 
-        DebtorResponseDTO.DebtorResponseDTOBuilder debtorResponseDTO = DebtorResponseDTO.builder();
+        DebtorResponseDTO debtorResponseDTO = new DebtorResponseDTO();
 
-        debtorResponseDTO.id( entity.getId() );
-        debtorResponseDTO.accountHolder( entity.getAccountHolder() );
-        debtorResponseDTO.nameOfBank( entity.getNameOfBank() );
-        debtorResponseDTO.isPaid( entity.getIsPaid() );
-        debtorResponseDTO.user( entity.getUser() );
-
-        return debtorResponseDTO.build();
+        return debtorResponseDTO;
     }
 
     @Override
@@ -69,7 +54,5 @@ public class DebtorMapperImpl implements DebtorMapper {
         if ( patchDTO == null ) {
             return;
         }
-
-        entity.setIsPaid( patchDTO.getIsPaid() );
     }
 }

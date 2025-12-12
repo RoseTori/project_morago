@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-03T21:06:19+0900",
+    date = "2025-12-12T19:02:00+0900",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
@@ -21,11 +21,9 @@ public class LanguageMapperImpl implements LanguageMapper {
             return null;
         }
 
-        Language.LanguageBuilder language = Language.builder();
+        Language language = new Language();
 
-        language.name( languageRequestDTO.getName() );
-
-        return language.build();
+        return language;
     }
 
     @Override
@@ -34,12 +32,9 @@ public class LanguageMapperImpl implements LanguageMapper {
             return null;
         }
 
-        Language.LanguageBuilder language = Language.builder();
+        Language language = new Language();
 
-        language.id( languageRequestUpdateDTO.getId() );
-        language.name( languageRequestUpdateDTO.getName() );
-
-        return language.build();
+        return language;
     }
 
     @Override
@@ -48,11 +43,8 @@ public class LanguageMapperImpl implements LanguageMapper {
             return null;
         }
 
-        LanguageResponseDTO.LanguageResponseDTOBuilder languageResponseDTO = LanguageResponseDTO.builder();
+        LanguageResponseDTO languageResponseDTO = new LanguageResponseDTO();
 
-        languageResponseDTO.id( language.getId() );
-        languageResponseDTO.name( language.getName() );
-
-        return languageResponseDTO.build();
+        return languageResponseDTO;
     }
 }
