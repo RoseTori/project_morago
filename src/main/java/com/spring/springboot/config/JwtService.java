@@ -80,4 +80,9 @@ public class JwtService {
                 .parseSignedClaims(token)
                 .getPayload();
     }
+
+    // NEW: expose expiration so we can store it in DB
+    public Date extractExpiration(String token) {
+        return extractClaim(token, Claims::getExpiration);
+    }
 }

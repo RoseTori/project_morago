@@ -1,4 +1,4 @@
-package com.spring.springboot.controllers.dto;
+package com.spring.springboot.dto.responses;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
