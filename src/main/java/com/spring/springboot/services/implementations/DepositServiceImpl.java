@@ -1,7 +1,6 @@
 package com.spring.springboot.services.implementations;
 
 import com.spring.springboot.dto.filters.DepositFilterDTO;
-import com.spring.springboot.dto.requests.DepositRequestDTO;
 import com.spring.springboot.dto.responses.DepositResponseDTO;
 import com.spring.springboot.mappers.DepositMapper;
 import com.spring.springboot.models.Deposit;
@@ -25,6 +24,7 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 public class DepositServiceImpl implements DepositService {
+
     private final DepositMapper depositMapper;
     private final DepositRepository depositRepository;
     private final UserRepository userRepository;
@@ -32,18 +32,35 @@ public class DepositServiceImpl implements DepositService {
     @Override
     @Transactional
     public Deposit save(Deposit deposit, Long userId) {
+
         User user = userRepository.findByIdWithLock(userId)
-                .orElseThrow(() -> new OpenApiResourceNotFoundException("User not found with id: " + userId));
+                .orElseThrow(() ->
+                        new OpenApiResourceNotFoundException("User not found with id: " + userId));
 
+        // Validate deposit amount
         BigDecimal depositAmount = deposit.getWon();
-        BigDecimal newBalance = user.getBalance().add(depositAmount);
+        if (depositAmount == null) {
+            throw new IllegalArgumentException("Deposit amount (won) must not be null");
+        }
+        if (depositAmount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Deposit amount (won) must be greater than 0");
+        }
 
-        user.setBalance(newBalance);
+        // Null-safe balance
+        BigDecimal currentBalance = user.getBalance();
+        if (currentBalance == null) {
+            currentBalance = BigDecimal.ZERO;
+        }
+
+        user.setBalance(currentBalance.add(depositAmount));
+        userRepository.save(user); // persist balance update
+
         deposit.setUser(user);
+
         if (deposit.getCreatedAt() == null) {
             deposit.setCreatedAt(LocalDateTime.now());
         }
-        if (deposit.getStatus() == null || deposit.getStatus().isEmpty()) {
+        if (deposit.getStatus() == null || deposit.getStatus().isBlank()) {
             deposit.setStatus("PENDING");
         }
 
@@ -52,23 +69,19 @@ public class DepositServiceImpl implements DepositService {
 
     @Override
     public Deposit save(Deposit deposit) {
-        if (deposit.getCreatedAt() == null) {
-            deposit.setCreatedAt(LocalDateTime.now());
+        if (deposit.getUpdatedAt() == null) {
+            deposit.setUpdatedAt(LocalDateTime.now());
         }
-        deposit.setUpdatedAt(LocalDateTime.now());
-
         return depositRepository.save(deposit);
     }
 
     @Override
     @Transactional(readOnly = true)
     public Page<DepositResponseDTO> findAll(DepositFilterDTO filters, Pageable pageable) {
-
-        Specification<Deposit> depositSpec = DepositSpecification.build(filters);
-
-        Page<Deposit> depositPage = depositRepository.findAll(depositSpec, pageable);
-
-        return depositPage.map(depositMapper::toResponseDTO);
+        Specification<Deposit> spec = DepositSpecification.build(filters);
+        return depositRepository
+                .findAll(spec, pageable)
+                .map(depositMapper::toResponseDTO);
     }
 
     @Override
@@ -85,6 +98,4 @@ public class DepositServiceImpl implements DepositService {
     public void delete(Long id) {
         depositRepository.deleteById(id);
     }
-
-
 }

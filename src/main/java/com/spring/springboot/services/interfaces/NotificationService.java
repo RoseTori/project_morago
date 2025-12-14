@@ -10,14 +10,11 @@ import java.util.Optional;
 
 public interface NotificationService {
     Notification save(Notification notification, Long userId);
-
     Notification save(Notification notification);
 
     Page<NotificationResponseDTO> findAll(NotificationFilterDTO filters, Pageable pageable);
 
     Optional<Notification> findOne(Long id);
-
     boolean isExists(Long id);
-
     void delete(Long id);
 }

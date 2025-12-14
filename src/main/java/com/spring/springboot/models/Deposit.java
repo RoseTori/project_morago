@@ -6,26 +6,31 @@ import lombok.*;
 import java.math.BigDecimal;
 
 @Entity
+@Table(name = "deposits")
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-@Table(name = "deposits")
 public class Deposit extends BaseEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "account_hodler")
-    private String accountHodler;
-    @Column(name = "name of bank")
+    // FIXED spelling
+    @Column(name = "account_holder")
+    private String accountHolder;
+
+    @Column(name = "name_of_bank")
     private String nameOfBank;
-    @Column(precision = 10, scale = 2)
+
+    @Column(precision = 10, scale = 2, nullable = false)
     private BigDecimal won;
+
     private String status;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
 }

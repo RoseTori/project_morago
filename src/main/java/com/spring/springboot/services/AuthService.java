@@ -17,6 +17,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.Map;
 
 @Service
@@ -66,7 +67,7 @@ public class AuthService {
                 .role(effectiveRole)
                 .isActive(true)
                 .isDebtor(false)
-                .balance(0.0)
+                .balance(BigDecimal.valueOf(0.0))
                 .ratings(0.0)
                 .totalRatings(0)
                 .build();

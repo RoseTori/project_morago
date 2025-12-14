@@ -13,13 +13,17 @@ public interface RatingService {
 
     Rating save(Rating rating);
 
+    Page<RatingResponseDTO> findAll(RatingFilterDTO filters, Pageable pageable);
+
     Optional<Rating> findOne(Long id);
 
-    Page<RatingResponseDTO> findAll(RatingFilterDTO filter, Pageable pageable);
+    Page<RatingResponseDTO> findAllByRatedUserId(Long ratedId, Pageable pageable);
 
     boolean isExists(Long id);
 
     void delete(Long id);
 
-    Page<RatingResponseDTO> findAllByRatedUserId(Long ratedId, Pageable pageable);
+    boolean isRater(Long ratingId, Long userId);
+
+    boolean isRated(Long ratingId, Long userId);
 }

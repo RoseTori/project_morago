@@ -9,17 +9,12 @@ import org.springframework.data.domain.Pageable;
 import java.util.Optional;
 
 public interface WithdrawalService {
-
     Withdrawal save(Withdrawal withdrawal, Long userId);
-
     Withdrawal save(Withdrawal withdrawal);
 
-    Page<WithdrawalResponseDTO> findAll(WithdrawalFilterDTO dto, Pageable pageable);
+    Page<WithdrawalResponseDTO> findAll(WithdrawalFilterDTO filters, Pageable pageable);
 
     Optional<Withdrawal> findOne(Long id);
-
     boolean isExists(Long id);
-
     void delete(Long id);
-
 }

@@ -3,7 +3,6 @@ package com.spring.springboot.controllers;
 import com.spring.springboot.dto.filters.WithdrawalFilterDTO;
 import com.spring.springboot.dto.requests.WithdrawalRequestDTO;
 import com.spring.springboot.dto.responses.WithdrawalResponseDTO;
-import com.spring.springboot.dto.responses.WithdrawalResponseDTO;
 import com.spring.springboot.dto.updates.WithdrawalRequestUpdateDTO;
 import com.spring.springboot.mappers.WithdrawalMapper;
 import com.spring.springboot.models.Withdrawal;
@@ -14,6 +13,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -27,17 +27,20 @@ public class WithdrawalController {
     private final WithdrawalService withdrawalService;
     private final WithdrawalMapper withdrawalMapper;
 
+    // INTERPRETER creates withdrawals (or ADMIN)
+    @PreAuthorize("hasRole('INTERPRETER') or hasRole('ADMINISTRATOR')")
     @PostMapping(path = "/")
-    public ResponseEntity<WithdrawalResponseDTO> create(
-            @RequestBody WithdrawalRequestDTO requestDTO) {
+    public ResponseEntity<WithdrawalResponseDTO> create(@RequestBody WithdrawalRequestDTO requestDTO) {
 
-        Withdrawal withdrawal =  withdrawalMapper.toEntity(requestDTO);
+        Withdrawal withdrawal = withdrawalMapper.toEntity(requestDTO);
         Withdrawal savedWithdrawal = withdrawalService.save(withdrawal, requestDTO.getUserId());
 
         WithdrawalResponseDTO responseDTO = withdrawalMapper.toResponseDTO(savedWithdrawal);
         return new ResponseEntity<>(responseDTO, HttpStatus.CREATED);
     }
 
+    // INTERPRETER sees own withdrawals (userId filter) + ADMIN sees all
+    @PreAuthorize("hasRole('INTERPRETER') or hasRole('ADMINISTRATOR')")
     @GetMapping(path = "/")
     public ResponseEntity<Page<WithdrawalResponseDTO>> listAllDeposits(
             @RequestParam(required = false) String status,
@@ -57,6 +60,8 @@ public class WithdrawalController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
+    // INTERPRETER reads own withdrawal + ADMIN reads any (ownership enforced in service if needed)
+    @PreAuthorize("hasRole('INTERPRETER') or hasRole('ADMINISTRATOR')")
     @GetMapping(path = "/{id}")
     public ResponseEntity<WithdrawalResponseDTO> read(@PathVariable("id") Long id) {
         Optional<Withdrawal> foundWithdrawal = withdrawalService.findOne(id);
@@ -67,9 +72,14 @@ public class WithdrawalController {
         }).orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
     }
 
+    // Update should be ADMIN-only
+    @PreAuthorize("hasRole('ADMINISTRATOR')")
     @PutMapping(path = "/{id}")
-    public ResponseEntity<WithdrawalResponseDTO> update(@PathVariable("id") Long id, @RequestBody WithdrawalRequestUpdateDTO withdrawalDTO) {
-        if(!withdrawalService.isExists(id)) {
+    public ResponseEntity<WithdrawalResponseDTO> update(
+            @PathVariable("id") Long id,
+            @RequestBody WithdrawalRequestUpdateDTO withdrawalDTO) {
+
+        if (!withdrawalService.isExists(id)) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
         withdrawalDTO.setId(id);
@@ -80,9 +90,10 @@ public class WithdrawalController {
         return new ResponseEntity<>(withdrawalMapper.toResponseDTO(savedWithdrawal), HttpStatus.OK);
     }
 
+    @PreAuthorize("hasRole('ADMINISTRATOR')")
     @DeleteMapping(path = "/{id}")
     public ResponseEntity<Void> delete(@PathVariable("id") Long id) {
-        if(!withdrawalService.isExists(id)) {
+        if (!withdrawalService.isExists(id)) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
         withdrawalService.delete(id);

@@ -10,14 +10,11 @@ import java.util.Optional;
 
 public interface DepositService {
     Deposit save(Deposit deposit, Long userId);
-
     Deposit save(Deposit deposit);
 
     Page<DepositResponseDTO> findAll(DepositFilterDTO filters, Pageable pageable);
 
     Optional<Deposit> findOne(Long id);
-
     boolean isExists(Long id);
-
     void delete(Long id);
 }

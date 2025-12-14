@@ -27,7 +27,6 @@ public class RatingServiceImpl implements RatingService {
     private final RatingRepository ratingRepository;
     private final UserRepository userRepository;
 
-
     @Override
     @Transactional
     public Rating save(Rating rating, Long raterId, Long ratedId) {
@@ -36,6 +35,7 @@ public class RatingServiceImpl implements RatingService {
 
         User rated = userRepository.findById(ratedId)
                 .orElseThrow(() -> new OpenApiResourceNotFoundException("User to be rated not found with id: " + ratedId));
+
         if (rater.getId().equals(rated.getId())) {
             throw new IllegalArgumentException("A user cannot rate themselves.");
         }
@@ -46,6 +46,7 @@ public class RatingServiceImpl implements RatingService {
         if (rating.getCreatedAt() == null) {
             rating.setCreatedAt(LocalDateTime.now());
         }
+        rating.setUpdatedAt(LocalDateTime.now());
 
         return ratingRepository.save(rating);
     }
@@ -56,11 +57,11 @@ public class RatingServiceImpl implements RatingService {
             rating.setCreatedAt(LocalDateTime.now());
         }
         rating.setUpdatedAt(LocalDateTime.now());
-
         return ratingRepository.save(rating);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Page<RatingResponseDTO> findAll(RatingFilterDTO filters, Pageable pageable) {
         Specification<Rating> spec = RatingSpecification.build(filters);
         Page<Rating> ratings = ratingRepository.findAll(spec, pageable);
@@ -73,8 +74,9 @@ public class RatingServiceImpl implements RatingService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Page<RatingResponseDTO> findAllByRatedUserId(Long ratedId, Pageable pageable) {
-        Page<Rating> ratingPage = ratingRepository.findAllByRatedId(ratedId, pageable);
+        Page<Rating> ratingPage = ratingRepository.findAllByRated_Id(ratedId, pageable);
         return ratingPage.map(ratingMapper::toResponseDTO);
     }
 
@@ -88,5 +90,15 @@ public class RatingServiceImpl implements RatingService {
         ratingRepository.deleteById(id);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public boolean isRater(Long ratingId, Long userId) {
+        return ratingRepository.existsByIdAndRater_Id(ratingId, userId);
+    }
 
+    @Override
+    @Transactional(readOnly = true)
+    public boolean isRated(Long ratingId, Long userId) {
+        return ratingRepository.existsByIdAndRated_Id(ratingId, userId);
+    }
 }

@@ -10,9 +10,13 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public interface UserMapper {
 
-    User toEntity(UserRequestDTO userRequestDTO);
+    default User toEntity(UserRequestDTO userRequestDTO) {
+        return null;
+    }
 
-    User toEntity(UserRequestUpdateDTO userRequestUpdateDTO);
+    default User toEntity(UserRequestUpdateDTO userRequestUpdateDTO) {
+        return null;
+    }
 
     UserResponeDTO toResponseDTO(User user);
 }

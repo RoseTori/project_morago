@@ -23,16 +23,13 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+
         http
                 .csrf(csrf -> csrf.disable())
-                .sessionManagement(session ->
-                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-                )
-                .exceptionHandling(ex -> ex
-                        .accessDeniedHandler(customAccessDeniedHandler)
-                )
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .exceptionHandling(ex -> ex.accessDeniedHandler(customAccessDeniedHandler))
                 .authorizeHttpRequests(auth -> auth
-                        // Public endpoints
+                        // Public
                         .requestMatchers(
                                 "/api/auth/**",
                                 "/v3/api-docs/**",
@@ -40,24 +37,28 @@ public class SecurityConfig {
                                 "/swagger-ui.html"
                         ).permitAll()
 
-                        // Admin-only API
+                        // Admin-only resources
                         .requestMatchers("/api/admin/**").hasRole("ADMINISTRATOR")
+                        .requestMatchers("/api/users/**").hasRole("ADMINISTRATOR")
 
-                        // Existing mappings
-                        .requestMatchers("/users/**").hasRole("ADMINISTRATOR")
-                        .requestMatchers("/api/profiles/user/create/user/**").hasRole("CLIENT")
+                        // Business resources
+                        .requestMatchers("/api/deposits/**").hasAnyRole("CLIENT", "ADMINISTRATOR")
+                        .requestMatchers("/api/withdrawals/**").hasAnyRole("INTERPRETER", "ADMINISTRATOR")
+
+                        // Notifications: allow authenticated (ownership enforced in controller/service)
+                        .requestMatchers("/api/notifications/**").authenticated()
+
+                        // Profiles: keep your existing intent
                         .requestMatchers("/api/profiles/user/**").hasAnyRole("CLIENT", "ADMINISTRATOR")
-                        .requestMatchers("/api/profiles/translator/create/user/**").hasRole("INTERPRETER")
                         .requestMatchers("/api/profiles/translator/**").hasAnyRole("INTERPRETER", "ADMINISTRATOR")
 
+                        // Test endpoints
                         .requestMatchers("/api/test/public").permitAll()
                         .requestMatchers("/api/test/secured").authenticated()
-
                         .requestMatchers("/api/test/admin").hasRole("ADMINISTRATOR")
                         .requestMatchers("/api/test/client").hasRole("CLIENT")
                         .requestMatchers("/api/test/interpreter").hasRole("INTERPRETER")
 
-                        // Any other endpoint requires authentication
                         .anyRequest().authenticated()
                 )
                 .authenticationProvider(authenticationProvider)
