@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-12T19:02:00+0900",
+    date = "2025-12-14T11:38:25+0900",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
@@ -43,8 +43,11 @@ public class DepositMapperImpl implements DepositMapper {
             return null;
         }
 
-        DepositResponseDTO depositResponseDTO = new DepositResponseDTO();
+        DepositResponseDTO.DepositResponseDTOBuilder depositResponseDTO = DepositResponseDTO.builder();
 
-        return depositResponseDTO;
+        depositResponseDTO.createdAt( entity.getCreatedAt() );
+        depositResponseDTO.updatedAt( entity.getUpdatedAt() );
+
+        return depositResponseDTO.build();
     }
 }

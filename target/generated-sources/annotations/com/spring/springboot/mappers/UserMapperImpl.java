@@ -1,41 +1,17 @@
 package com.spring.springboot.mappers;
 
-import com.spring.springboot.dto.requests.UserRequestDTO;
 import com.spring.springboot.dto.responses.UserResponeDTO;
-import com.spring.springboot.dto.updates.UserRequestUpdateDTO;
 import com.spring.springboot.models.User;
 import javax.annotation.processing.Generated;
 import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-12T19:02:00+0900",
+    date = "2025-12-14T11:38:25+0900",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
 public class UserMapperImpl implements UserMapper {
-
-    @Override
-    public User toEntity(UserRequestDTO userRequestDTO) {
-        if ( userRequestDTO == null ) {
-            return null;
-        }
-
-        User user = new User();
-
-        return user;
-    }
-
-    @Override
-    public User toEntity(UserRequestUpdateDTO userRequestUpdateDTO) {
-        if ( userRequestUpdateDTO == null ) {
-            return null;
-        }
-
-        User user = new User();
-
-        return user;
-    }
 
     @Override
     public UserResponeDTO toResponseDTO(User user) {
@@ -43,8 +19,24 @@ public class UserMapperImpl implements UserMapper {
             return null;
         }
 
-        UserResponeDTO userResponeDTO = new UserResponeDTO();
+        UserResponeDTO.UserResponeDTOBuilder userResponeDTO = UserResponeDTO.builder();
 
-        return userResponeDTO;
+        userResponeDTO.id( user.getId() );
+        userResponeDTO.email( user.getEmail() );
+        userResponeDTO.phone( user.getPhone() );
+        userResponeDTO.password( user.getPassword() );
+        userResponeDTO.firstName( user.getFirstName() );
+        userResponeDTO.lastName( user.getLastName() );
+        userResponeDTO.balance( user.getBalance() );
+        userResponeDTO.ratings( user.getRatings() );
+        userResponeDTO.totalRatings( user.getTotalRatings() );
+        userResponeDTO.isActive( user.getIsActive() );
+        userResponeDTO.isDebtor( user.getIsDebtor() );
+        userResponeDTO.translatorProfile( user.getTranslatorProfile() );
+        userResponeDTO.userProfile( user.getUserProfile() );
+        userResponeDTO.createdAt( user.getCreatedAt() );
+        userResponeDTO.updatedAt( user.getUpdatedAt() );
+
+        return userResponeDTO.build();
     }
 }
