@@ -15,6 +15,9 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class WithdrawalResponseDTO {
     private Long id;
+    private String accountNumber;
+    private String accountHolder;
+    private String nameOfBank;
     private Long userId;
     private BigDecimal amount;
     private WithdrawalStatus status;
