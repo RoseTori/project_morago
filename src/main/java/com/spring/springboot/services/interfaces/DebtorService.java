@@ -1,5 +1,6 @@
 package com.spring.springboot.services.interfaces;
 
+import com.spring.springboot.dto.filters.DebtorFilterDTO;
 import com.spring.springboot.dto.patches.DebtorRequestPatchDTO;
 import com.spring.springboot.dto.responses.DebtorResponseDTO;
 import com.spring.springboot.dto.responses.NotificationResponseDTO;
@@ -15,6 +16,8 @@ public interface DebtorService {
     Debtor save(Debtor debtor, Long userId);
 
     Page<DebtorResponseDTO> findAll(Pageable pageable);
+
+    Page<DebtorResponseDTO> findAll(DebtorFilterDTO filters, Pageable pageable);
 
     Optional<Debtor> findOne(Long id);
 

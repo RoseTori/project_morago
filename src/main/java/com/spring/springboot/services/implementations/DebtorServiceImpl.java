@@ -1,15 +1,18 @@
 package com.spring.springboot.services.implementations;
 
+import com.spring.springboot.dto.filters.DebtorFilterDTO;
 import com.spring.springboot.dto.patches.DebtorRequestPatchDTO;
 import com.spring.springboot.dto.responses.DebtorResponseDTO;
 import com.spring.springboot.mappers.DebtorMapper;
 import com.spring.springboot.models.Debtor;
 import com.spring.springboot.models.User;
 import com.spring.springboot.repositories.DebtorRepository;
+import com.spring.springboot.repositories.Specifications.DebtorSpecification;
 import com.spring.springboot.repositories.UserRepository;
 import com.spring.springboot.services.interfaces.DebtorService;
 import lombok.RequiredArgsConstructor;
 import org.springdoc.api.OpenApiResourceNotFoundException;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
@@ -51,6 +54,14 @@ public class DebtorServiceImpl implements DebtorService {
     @Override
     public Page<DebtorResponseDTO> findAll(Pageable pageable) {
         Page<Debtor> debtorPage = debtorRepository.findAll(pageable);
+        return debtorPage.map(debtorMapper::toResponseDTO);
+    }
+
+    @Override
+    public Page<DebtorResponseDTO> findAll(DebtorFilterDTO filters, Pageable pageable) {
+        Specification<Debtor> spec = DebtorSpecification.build(filters);
+
+        Page<Debtor> debtorPage = debtorRepository.findAll(spec, pageable);
         return debtorPage.map(debtorMapper::toResponseDTO);
     }
 
