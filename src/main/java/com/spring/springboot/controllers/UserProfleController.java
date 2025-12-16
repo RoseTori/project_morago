@@ -28,7 +28,7 @@ public class UserProfleController {
     public ResponseEntity<UserProfileResponseDTO> create(@RequestBody UserProfileRequestDTO userProfile,
                                                          @PathVariable Long userId) {
 
-        User user = userService.findOne(userId)
+        User user = userService.findById(userId)
                 .orElseThrow(() -> new NoSuchElementException("User not found"));
 
         UserProfile profile = userProfileMapper.toEntity(userProfile);

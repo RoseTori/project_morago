@@ -26,7 +26,6 @@ public class JwtService {
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
-    // Generate access token with extra claims (e.g. role)
     public String generateAccessToken(Map<String, Object> claims, String email) {
         Date now = new Date();
         Date expiry = new Date(now.getTime() + jwtExpirationMs);
@@ -40,7 +39,6 @@ public class JwtService {
                 .compact();
     }
 
-    // Refresh token (7x longer)
     public String generateRefreshToken(String email) {
         Date now = new Date();
         Date expiry = new Date(now.getTime() + jwtExpirationMs * 7);
@@ -62,6 +60,15 @@ public class JwtService {
         return username.equals(userEmail) && !isTokenExpired(token);
     }
 
+    public Date extractExpiration(String token) {
+        return extractClaim(token, Claims::getExpiration);
+    }
+
+    public String extractRole(String token) {
+        Claims claims = extractAllClaims(token);
+        return claims.get("role", String.class);
+    }
+
     private boolean isTokenExpired(String token) {
         Date expiration = extractClaim(token, Claims::getExpiration);
         return expiration.before(new Date());
@@ -72,18 +79,12 @@ public class JwtService {
         return resolver.apply(claims);
     }
 
-    private Claims extractAllClaims(String token) {
+    public Claims extractAllClaims(String token) {
         return Jwts
                 .parser()
                 .verifyWith(getSigningKey())
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
-    }
-
-    // NEW: expose expiration so we can store it in DB
-    public Date extractExpiration(String token) {
-
-        return extractClaim(token, Claims::getExpiration);
     }
 }

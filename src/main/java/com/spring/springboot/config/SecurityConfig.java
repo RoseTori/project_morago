@@ -29,7 +29,6 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .exceptionHandling(ex -> ex.accessDeniedHandler(customAccessDeniedHandler))
                 .authorizeHttpRequests(auth -> auth
-                        // Public
                         .requestMatchers(
                                 "/api/auth/**",
                                 "/v3/api-docs/**",
@@ -37,22 +36,21 @@ public class SecurityConfig {
                                 "/swagger-ui.html"
                         ).permitAll()
 
-                        // Admin-only resources
+                        // Admin-only
                         .requestMatchers("/api/admin/**").hasRole("ADMINISTRATOR")
-                        .requestMatchers("/api/users/**").hasRole("ADMINISTRATOR")
 
                         // Business resources
                         .requestMatchers("/api/deposits/**").hasAnyRole("CLIENT", "ADMINISTRATOR")
                         .requestMatchers("/api/withdrawals/**").hasAnyRole("INTERPRETER", "ADMINISTRATOR")
 
-                        // Notifications: allow authenticated (ownership enforced in controller/service)
+                        // Authenticated
                         .requestMatchers("/api/notifications/**").authenticated()
 
-                        // Profiles: keep your existing intent
+                        // Profiles
                         .requestMatchers("/api/profiles/user/**").hasAnyRole("CLIENT", "ADMINISTRATOR")
                         .requestMatchers("/api/profiles/translator/**").hasAnyRole("INTERPRETER", "ADMINISTRATOR")
 
-                        // Test endpoints
+                        // Tests (keep consistent)
                         .requestMatchers("/api/test/public").permitAll()
                         .requestMatchers("/api/test/secured").authenticated()
                         .requestMatchers("/api/test/admin").hasRole("ADMINISTRATOR")

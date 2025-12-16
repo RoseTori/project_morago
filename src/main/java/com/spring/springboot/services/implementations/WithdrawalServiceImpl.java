@@ -2,10 +2,10 @@ package com.spring.springboot.services.implementations;
 
 import com.spring.springboot.dto.filters.WithdrawalFilterDTO;
 import com.spring.springboot.dto.responses.WithdrawalResponseDTO;
-import com.spring.springboot.exceptions.InsufficientBalanceException;
 import com.spring.springboot.mappers.WithdrawalMapper;
 import com.spring.springboot.models.User;
 import com.spring.springboot.models.Withdrawal;
+import com.spring.springboot.models.WithdrawalStatus;
 import com.spring.springboot.repositories.Specifications.WithdrawalSpecification;
 import com.spring.springboot.repositories.UserRepository;
 import com.spring.springboot.repositories.WithdrawalRepository;
@@ -18,7 +18,6 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
@@ -30,39 +29,41 @@ public class WithdrawalServiceImpl implements WithdrawalService {
     private final UserRepository userRepository;
     private final WithdrawalMapper withdrawalMapper;
 
+    /**
+     * INTERPRETER creates a withdrawal request.
+     * IMPORTANT: No balance changes here.
+     * Admin will approve/reject, and balance changes happen ONLY on approval.
+     */
     @Override
     @Transactional
     public Withdrawal save(Withdrawal withdrawal, Long userId) {
 
-        User user = userRepository.findByIdWithLock(userId)
+        User user = userRepository.findById(userId)
                 .orElseThrow(() ->
                         new OpenApiResourceNotFoundException("User not found with id: " + userId));
 
-        BigDecimal withdrawalAmount = withdrawal.getSum();
-        BigDecimal currentBalance = user.getBalance();
-
-        if (currentBalance.compareTo(withdrawalAmount) < 0) {
-            throw new InsufficientBalanceException(
-                    "Insufficient balance. Available: " + currentBalance + ", Required: " + withdrawalAmount
-            );
-        }
-
-        user.setBalance(currentBalance.subtract(withdrawalAmount));
-        userRepository.save(user);
-
         withdrawal.setUser(user);
+
+        // force workflow state
+        withdrawal.setStatus(WithdrawalStatus.PENDING);
+        withdrawal.setReviewNote(null);
+        withdrawal.setReviewedAt(null);
 
         if (withdrawal.getCreatedAt() == null) {
             withdrawal.setCreatedAt(LocalDateTime.now());
         }
-        if (withdrawal.getStatus() == null) {
-            withdrawal.setStatus("PENDING");
-        }
+
+        withdrawal.setUpdatedAt(LocalDateTime.now());
 
         return withdrawalRepository.save(withdrawal);
     }
 
+    /**
+     * ADMIN update (if you keep it).
+     * This should NOT be used to approve/reject; approval/rejection is done via AdminService.
+     */
     @Override
+    @Transactional
     public Withdrawal save(Withdrawal withdrawal) {
         withdrawal.setUpdatedAt(LocalDateTime.now());
         return withdrawalRepository.save(withdrawal);
@@ -70,15 +71,9 @@ public class WithdrawalServiceImpl implements WithdrawalService {
 
     @Override
     @Transactional(readOnly = true)
-    public Page<WithdrawalResponseDTO> findAll(
-            WithdrawalFilterDTO filters,
-            Pageable pageable) {
-
-        Specification<Withdrawal> spec =
-                WithdrawalSpecification.build(filters);
-
-        return withdrawalRepository
-                .findAll(spec, pageable)
+    public Page<WithdrawalResponseDTO> findAll(WithdrawalFilterDTO filters, Pageable pageable) {
+        Specification<Withdrawal> spec = WithdrawalSpecification.build(filters);
+        return withdrawalRepository.findAll(spec, pageable)
                 .map(withdrawalMapper::toResponseDTO);
     }
 

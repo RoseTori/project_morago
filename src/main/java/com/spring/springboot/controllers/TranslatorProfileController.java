@@ -29,7 +29,7 @@ public class TranslatorProfileController {
     public ResponseEntity<TranslatorProfileResponseDTO> create(@RequestBody TranslatorProfileRequestDTO translatorProfile,
                                                                @PathVariable Long userId) {
 
-        User user = userService.findOne(userId)
+        User user = userService.findById(userId)
                 .orElseThrow(() -> new NoSuchElementException("User not found"));
 
         TranslatorProfile profile = translatorProfileMapper.toEntity(translatorProfile);

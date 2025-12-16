@@ -35,8 +35,8 @@ public class User extends BaseEntity implements UserDetails {
     private Double ratings;
     @Column(name = "total_ratings")
     private Integer totalRatings;
-    @Column(name = "is_active")
-    private Boolean isActive;
+    @Column(name = "is_active", nullable = false)
+    private Boolean isActive = true;
     @Column(name = "is_debtor")
     private Boolean isDebtor;
 
