@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="caf087f3-c142-4542-a0b7-2f3afe01ed27" name="Changes" comment="Reverted back all deposit end point methods">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/dto/filters/DebtorFilterDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/repositories/Specifications/DebtorSpecification.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/CallController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/CallController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/CategoryController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/CategoryController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/DebtorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/DebtorController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/DepositController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/DepositController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/FileController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/FileController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/LanguageController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/LanguageController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/NotificationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/NotificationController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/PasswordResetController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/PasswordResetController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/RatingController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/controllers/RatingController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/repositories/DebtorRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/repositories/DebtorRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/DebtorServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/implementations/DebtorServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/interfaces/DebtorService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spring/springboot/services/interfaces/DebtorService.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Enum" />
+        <option value="Interface" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="deposit-controller-revert" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="jar://D:/games/lib/src.zip!/java.base/java/lang/ExceptionInInitializerError.java" root0="SKIP_INSPECTION" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7
+}</component>
+  <component name="ProjectId" id="35ghNGJzFpfpkO5QaH7DWdMjpr6" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "Spring Boot.SpringbootApplication.executor": "Run",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "feature/swagger-documentation",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/lyuda/Downloads/morago_backend_nov7-dev/morago_backend_nov7",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
+  },
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mysql"
+    ]
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="morago_backend_nov7" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="morago_backend_nov7" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+    <configuration name="SpringbootApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <envs>
+        <env name="db_password" value="_VtvtynjVjhb" />
+        <env name="db_port" value="8080" />
+        <env name="db_url" value="jdbc:mysql://localhost:3306/users?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC&amp;characterEncoding=UTF-8" />
+        <env name="db_username" value="root" />
+        <env name="jwt_secret" value="&quot;bXlTdXBlclNlY3JldEtleVRoYXQyM2lzVmVyeUxvbmcxMjM0NTY3OA==&quot;" />
+      </envs>
+      <module name="springboot" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.spring.springboot.SpringbootApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.27397.103" />
+        <option value="bundled-js-predefined-d6986cc7102b-3aa1da707db6-JavaScript-IU-252.27397.103" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="caf087f3-c142-4542-a0b7-2f3afe01ed27" name="Changes" comment="" />
+      <created>1763537579468</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1763537579468</updated>
+      <workItem from="1763537580872" duration="1684000" />
+      <workItem from="1763540511934" duration="1933000" />
+      <workItem from="1764042063472" duration="7428000" />
+      <workItem from="1764143728972" duration="8315000" />
+      <workItem from="1764225484429" duration="14762000" />
+      <workItem from="1764298750102" duration="3760000" />
+      <workItem from="1764389210550" duration="2821000" />
+      <workItem from="1764396026658" duration="842000" />
+      <workItem from="1764640846304" duration="14241000" />
+      <workItem from="1764681749004" duration="533000" />
+      <workItem from="1764736360121" duration="13061000" />
+      <workItem from="1764762886589" duration="3977000" />
+      <workItem from="1764820048600" duration="17256000" />
+      <workItem from="1764999514838" duration="7732000" />
+      <workItem from="1765338201699" duration="11171000" />
+      <workItem from="1765444660842" duration="4563000" />
+      <workItem from="1765528456482" duration="5739000" />
+      <workItem from="1765594422446" duration="1540000" />
+      <workItem from="1765787372927" duration="6618000" />
+    </task>
+    <task id="LOCAL-00001" summary="MySQL and JPA config">
+      <option name="closed" value="true" />
+      <created>1763540322717</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1763540322717</updated>
+    </task>
+    <task id="LOCAL-00002" summary="BaseEntity and Test Controller">
+      <option name="closed" value="true" />
+      <created>1763542850277</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1763542850277</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Added some entities">
+      <option name="closed" value="true" />
+      <created>1764048542289</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1764048542289</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Added rest entities">
+      <option name="closed" value="true" />
+      <created>1764148760405</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1764148760405</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Added ModelMapper and DTO">
+      <option name="closed" value="true" />
+      <created>1764151925748</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1764151925748</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Added controller for User entity">
+      <option name="closed" value="true" />
+      <created>1764242575570</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1764242575570</updated>
+    </task>
+    <task id="LOCAL-00007" summary=".">
+      <option name="closed" value="true" />
+      <created>1764392749329</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1764392749329</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Full CRUD implementation for key entities">
+      <option name="closed" value="true" />
+      <created>1764396759979</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1764396759979</updated>
+    </task>
+    <task id="LOCAL-00009" summary=".">
+      <option name="closed" value="true" />
+      <created>1764659902405</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1764659902405</updated>
+    </task>
+    <task id="LOCAL-00010" summary="Added validations for DTO&#10;Changed ModelMapper to MapStruct&#10;Moved divided DTOs into request and response &#10;Changed controller to user ResponseBody">
+      <option name="closed" value="true" />
+      <created>1764664222115</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1764664222115</updated>
+    </task>
+    <task id="LOCAL-00011" summary="Added controllers for some entities">
+      <option name="closed" value="true" />
+      <created>1764760444639</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1764760444639</updated>
+    </task>
+    <task id="LOCAL-00012" summary="Added controllers for some entities#2">
+      <option name="closed" value="true" />
+      <created>1764850544271</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1764850544271</updated>
+    </task>
+    <task id="LOCAL-00013" summary=".">
+      <option name="closed" value="true" />
+      <created>1765104835694</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1765104835694</updated>
+    </task>
+    <task id="LOCAL-00014" summary="Added controllers for all entities">
+      <option name="closed" value="true" />
+      <created>1765108901419</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1765108901419</updated>
+    </task>
+    <task id="LOCAL-00015" summary="Added @RequiredArgsConstructor to all controllers">
+      <option name="closed" value="true" />
+      <created>1765109099677</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1765109099677</updated>
+    </task>
+    <task id="LOCAL-00016" summary="Added API Filtering &amp; Pagination">
+      <option name="closed" value="true" />
+      <created>1765367844643</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1765367844643</updated>
+    </task>
+    <task id="LOCAL-00017" summary="Calls &amp; WebRTC Signaling">
+      <option name="closed" value="true" />
+      <created>1765448319573</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1765448319573</updated>
+    </task>
+    <task id="LOCAL-00018" summary="Socket io/WebSocket Events and Transactions &amp; Billing">
+      <option name="closed" value="true" />
+      <created>1765534092507</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1765534092507</updated>
+    </task>
+    <task id="LOCAL-00019" summary="Reverted back all deposit end point methods">
+      <option name="closed" value="true" />
+      <created>1765679990968</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1765679990968</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="MySQL and JPA config" />
+    <MESSAGE value="BaseEntity and Test Controller" />
+    <MESSAGE value="Added some entities" />
+    <MESSAGE value="Added rest entities" />
+    <MESSAGE value="Added ModelMapper and DTO" />
+    <MESSAGE value="Added controller for User entity" />
+    <MESSAGE value="Full CRUD implementation for key entities" />
+    <MESSAGE value="Added validations for DTO&#10;Changed ModelMapper to MapStruct&#10;Moved divided DTOs into request and response &#10;Changed controller to user ResponseBody" />
+    <MESSAGE value="Added controllers for some entities" />
+    <MESSAGE value="Added controllers for some entities#2" />
+    <MESSAGE value="." />
+    <MESSAGE value="Added controllers for all entities" />
+    <MESSAGE value="Added @RequiredArgsConstructor to all controllers" />
+    <MESSAGE value="Added API Filtering &amp; Pagination" />
+    <MESSAGE value="Calls &amp; WebRTC Signaling" />
+    <MESSAGE value="Socket io/WebSocket Events and Transactions &amp; Billing" />
+    <MESSAGE value="Reverted back all deposit end point methods" />
+    <option name="LAST_COMMIT_MESSAGE" value="Reverted back all deposit end point methods" />
+  </component>
+</project>

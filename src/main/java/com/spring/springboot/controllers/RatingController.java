@@ -7,6 +7,12 @@ import com.spring.springboot.dto.updates.RatingRequestUpdateDTO;
 import com.spring.springboot.mappers.RatingMapper;
 import com.spring.springboot.models.Rating;
 import com.spring.springboot.services.interfaces.RatingService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -25,10 +31,31 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class RatingController {
 
+    private static final String SECURITY_SCHEME_NAME = "bearerAuth";
+
     private final RatingService ratingService;
     private final RatingMapper ratingMapper;
 
-    // Only authenticated users with roles that participate in calls (CLIENT/INTERPRETER) + ADMIN
+    @Operation(
+            summary = "Create a new rating",
+            description = "Creates a new rating record for a user or service.",
+            security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "201",
+                    description = "Rating successfully created.",
+                    content = @Content(schema = @Schema(implementation = RatingResponseDTO.class))
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "Invalid request or validation error."
+            ),
+            @ApiResponse(
+                    responseCode = "403",
+                    description = "Forbidden. User must be an authorized participant."
+            )
+    })
     @PreAuthorize("hasAnyRole('CLIENT','INTERPRETER','ADMINISTRATOR')")
     @PostMapping(path = "/")
     public ResponseEntity<RatingResponseDTO> create(@RequestBody RatingRequestDTO requestDTO) {
@@ -40,8 +67,23 @@ public class RatingController {
         return new ResponseEntity<>(responseDTO, HttpStatus.CREATED);
     }
 
-    // Allow authenticated viewing; ownership restrictions (if needed) should be handled in service
-    @PreAuthorize("isAuthenticated()")
+    @Operation(
+            summary = "List ratings (with filters)",
+            description = "Retrieves a paginated list of rating records, filterable by criteria like rating value, user ID, and date range.",
+            security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Successfully retrieved list.",
+                    content = @Content(schema = @Schema(implementation = RatingResponseDTO.class))
+            ),
+            @ApiResponse(
+                    responseCode = "403",
+                    description = "Forbidden. User must be authenticated."
+            )
+    })
+    @PreAuthorize("hasAnyRole('CLIENT','INTERPRETER','ADMINISTRATOR')")
     @GetMapping(path = "/")
     public ResponseEntity<Page<RatingResponseDTO>> listRatings(
             @RequestParam(required = false) Long raterId,
@@ -65,17 +107,27 @@ public class RatingController {
         return new ResponseEntity<>(responseDTO, HttpStatus.OK);
     }
 
-    @PreAuthorize("isAuthenticated()")
-    @GetMapping(path = "/rated/{ratedId}")
-    public ResponseEntity<Page<RatingResponseDTO>> listRatingsForUser(
-            @PathVariable("ratedId") Long ratedId,
-            Pageable pageable) {
-
-        Page<RatingResponseDTO> ratingDTO = ratingService.findAllByRatedUserId(ratedId, pageable);
-        return new ResponseEntity<>(ratingDTO, HttpStatus.OK);
-    }
-
-    @PreAuthorize("isAuthenticated()")
+    @Operation(
+            summary = "Get rating by ID",
+            description = "Retrieves a specific rating record by its unique ID.",
+            security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Rating successfully retrieved.",
+                    content = @Content(schema = @Schema(implementation = RatingResponseDTO.class))
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Rating not found for the given ID."
+            ),
+            @ApiResponse(
+                    responseCode = "403",
+                    description = "Forbidden. User must be authenticated."
+            )
+    })
+    @PreAuthorize("hasAnyRole('CLIENT','INTERPRETER','ADMINISTRATOR')")
     @GetMapping(path = "/{id}")
     public ResponseEntity<RatingResponseDTO> read(@PathVariable("id") Long id) {
         Optional<Rating> foundRating = ratingService.findOne(id);
@@ -86,7 +138,26 @@ public class RatingController {
         }).orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
     }
 
-    // Update/delete ratings typically admin-only
+    @Operation(
+            summary = "Update an existing rating record",
+            description = "Updates the details of an existing rating. Reserved for administrative corrections.",
+            security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Rating successfully updated.",
+                    content = @Content(schema = @Schema(implementation = RatingResponseDTO.class))
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Rating not found for the given ID."
+            ),
+            @ApiResponse(
+                    responseCode = "403",
+                    description = "Forbidden. User must have the ADMINISTRATOR role."
+            )
+    })
     @PreAuthorize("hasRole('ADMINISTRATOR')")
     @PutMapping(path = "/{id}")
     public ResponseEntity<RatingResponseDTO> update(
@@ -104,6 +175,25 @@ public class RatingController {
         return new ResponseEntity<>(ratingMapper.toResponseDTO(savedRating), HttpStatus.OK);
     }
 
+    @Operation(
+            summary = "Delete a rating record",
+            description = "Permanently deletes a rating record by ID. Reserved for administrative actions.",
+            security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "204",
+                    description = "Rating successfully deleted (No Content)."
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Rating not found for the given ID."
+            ),
+            @ApiResponse(
+                    responseCode = "403",
+                    description = "Forbidden. User must have the ADMINISTRATOR role."
+            )
+    })
     @PreAuthorize("hasRole('ADMINISTRATOR')")
     @DeleteMapping(path = "/{id}")
     public ResponseEntity<Void> delete(@PathVariable("id") Long id) {
