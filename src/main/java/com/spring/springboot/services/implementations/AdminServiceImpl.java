@@ -11,6 +11,8 @@ import com.spring.springboot.repositories.WithdrawalRepository;
 import com.spring.springboot.services.interfaces.AdminService;
 import com.spring.springboot.services.interfaces.WebSocketNotificationService;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springdoc.api.OpenApiResourceNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,6 +23,8 @@ import java.time.LocalDateTime;
 @Service
 @RequiredArgsConstructor
 public class AdminServiceImpl implements AdminService {
+
+    private static final Logger log = LoggerFactory.getLogger(AdminServiceImpl.class);
 
     private final UserRepository userRepository;
     private final TranslatorProfileRepository translatorProfileRepository;
@@ -159,6 +163,13 @@ public class AdminServiceImpl implements AdminService {
         withdrawal.setReviewedAt(LocalDateTime.now());
         withdrawalRepository.save(withdrawal);
 
+        log.info(
+                "WITHDRAWAL_APPROVED withdrawalId={} userId={} amount={}",
+                withdrawalId,
+                user.getId(),
+                amount
+        );
+
         webSocketNotificationService.notifyUser(
                 user.getId(),
                 "WITHDRAWAL_REVIEW",
@@ -191,6 +202,13 @@ public class AdminServiceImpl implements AdminService {
         withdrawalRepository.save(withdrawal);
 
         User user = withdrawal.getUser();
+
+        log.info(
+                "WITHDRAWAL_REJECTED withdrawalId={} userId={} reason={}",
+                withdrawalId,
+                user.getId(),
+                note
+        );
 
         String msg = "Your withdrawal request was rejected.";
         if (note != null && !note.isBlank()) msg += " " + note;

@@ -10,6 +10,8 @@ import com.spring.springboot.repositories.Specifications.DepositSpecification;
 import com.spring.springboot.repositories.UserRepository;
 import com.spring.springboot.services.interfaces.DepositService;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springdoc.api.OpenApiResourceNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -24,6 +26,8 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 public class DepositServiceImpl implements DepositService {
+
+    private static final Logger log = LoggerFactory.getLogger(DepositServiceImpl.class);
 
     private final DepositMapper depositMapper;
     private final DepositRepository depositRepository;
@@ -54,6 +58,13 @@ public class DepositServiceImpl implements DepositService {
 
         user.setBalance(currentBalance.add(depositAmount));
         userRepository.save(user); // persist balance update
+
+        log.info(
+                "DEPOSIT_ACCEPTED userId={} amount={} newBalance={}",
+                user.getId(),
+                depositAmount,
+                user.getBalance()
+        );
 
         deposit.setUser(user);
 

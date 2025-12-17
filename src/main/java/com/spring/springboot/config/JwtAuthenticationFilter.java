@@ -39,30 +39,34 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         String jwt = authHeader.substring(7);
-        String userEmail = jwtService.extractUsername(jwt);
 
-        if (userEmail != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+        try {
+            String userEmail = jwtService.extractUsername(jwt);
 
-            UserDetails userDetails = userDetailsService.loadUserByUsername(userEmail);
+            if (userEmail != null && SecurityContextHolder.getContext().getAuthentication() == null) {
 
-            if (jwtService.isTokenValid(jwt, userDetails.getUsername())) {
+                UserDetails userDetails = userDetailsService.loadUserByUsername(userEmail);
 
-                // Prefer DB authorities (already ROLE_xxx). Token role is optional fallback.
-                var authorities = userDetails.getAuthorities();
+                if (jwtService.isTokenValid(jwt, userDetails.getUsername())) {
 
-                String role = jwtService.extractRole(jwt);
-                if (role != null && !role.isBlank()) {
-                    authorities = List.of(new SimpleGrantedAuthority("ROLE_" + role));
+                    // Prefer DB authorities (already ROLE_xxx). Token role is optional fallback.
+                    var authorities = userDetails.getAuthorities();
+
+                    String role = jwtService.extractRole(jwt);
+                    if (role != null && !role.isBlank()) {
+                        authorities = List.of(new SimpleGrantedAuthority("ROLE_" + role));
+                    }
+
+                    UsernamePasswordAuthenticationToken authToken =
+                            new UsernamePasswordAuthenticationToken(userDetails, null, authorities);
+
+                    authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                    SecurityContextHolder.getContext().setAuthentication(authToken);
                 }
-
-                UsernamePasswordAuthenticationToken authToken =
-                        new UsernamePasswordAuthenticationToken(userDetails, null, authorities);
-
-                authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                SecurityContextHolder.getContext().setAuthentication(authToken);
             }
+        } catch (io.jsonwebtoken.JwtException ex) {
+            /* token is expired/invalid/signature wrong/etc. */
+            SecurityContextHolder.clearContext();
         }
-
-        filterChain.doFilter(request, response);
     }
 }
