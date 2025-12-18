@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -46,6 +47,7 @@ public class PasswordResetController {
                     description = "User not found for the provided phone number."
             )
     })
+    @SecurityRequirements
     @PostMapping(path = "/")
     public ResponseEntity<PasswordResetResponseDTO> initiateReset(
             @RequestBody PasswordResetRequestDTO requestDTO) {
@@ -72,6 +74,7 @@ public class PasswordResetController {
                     description = "Phone or code combination not found, expired, or invalid."
             )
     })
+    @SecurityRequirements
     @GetMapping(path = "/validate")
     public ResponseEntity<PasswordResetResponseDTO> validateCode(
             @RequestBody PasswordResetValidationDTO validationDTO) {

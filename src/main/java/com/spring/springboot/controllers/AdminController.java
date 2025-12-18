@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/admin")
 @RequiredArgsConstructor
+@SecurityRequirement(name = "bearerAuth")
 public class AdminController {
 
     private static final String SECURITY_SCHEME_NAME = "bearerAuth";

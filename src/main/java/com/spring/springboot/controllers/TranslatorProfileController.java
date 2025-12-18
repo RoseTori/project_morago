@@ -37,7 +37,7 @@ public class TranslatorProfileController {
 
     @Operation(
             summary = "Create a new translator profile",
-            description = "Creates a new profile associated with a specific user ID. Restricted to Administrators or the user themselves (if they have the INTERPRETER role).",
+            description = "Creates a new profile associated with a specific user ID. Restricted to Administrators or the user themselves (if they have the INTERPRETER role). Access: INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -78,7 +78,7 @@ public class TranslatorProfileController {
 
     @Operation(
             summary = "Get translator profile by ID",
-            description = "Retrieves a specific translator profile by its ID (which is also the user's ID).",
+            description = "Retrieves a specific translator profile by its ID (which is also the user's ID). Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -109,7 +109,7 @@ public class TranslatorProfileController {
 
     @Operation(
             summary = "Get translator profile by ID",
-            description = "Retrieves a specific translator profile by its ID (which is also the user's ID).",
+            description = "Retrieves a specific translator profile by its ID (which is also the user's ID). Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -146,7 +146,7 @@ public class TranslatorProfileController {
 
     @Operation(
             summary = "Get translator profile by ID",
-            description = "Retrieves a specific translator profile by its ID (which is also the user's ID).",
+            description = "Retrieves a specific translator profile by its ID (which is also the user's ID). Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {

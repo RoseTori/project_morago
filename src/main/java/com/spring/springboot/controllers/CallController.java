@@ -32,7 +32,7 @@ public class CallController {
     @Operation(
             summary = "Initiate a new call",
             description = "Creates a new call between translator and a caller. Requires caller and translator IDs.",
-            security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMIN"})
+            security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
             @ApiResponse(
@@ -60,7 +60,7 @@ public class CallController {
     @Operation(
             summary = "Update call status",
             description = "Transitions the call status. This triggers billing/fund transfer if status is ENDED.",
-            security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMIN"})
+            security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
             @ApiResponse(
@@ -81,7 +81,7 @@ public class CallController {
                     description = "Forbidden. User lacks the necessary role or authority."
             )
     })
-    @PreAuthorize("hasAnyRole('CLIENT', 'INTERPRETER', 'ADMINISTRATOR')")
+    @PreAuthorize("hasRole('ADMIN') or @callRepository.isParticipant(#callId, authentication.principal.id)")
     @PatchMapping("/{id}")
     public ResponseEntity<CallResponseDTO> updateStatus(
             @PathVariable Long id,
@@ -95,7 +95,7 @@ public class CallController {
     @Operation(
             summary = "Get call details by ID",
             description = "Retrieves the full details of a call, including status and duration",
-            security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMIN"})
+            security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
             @ApiResponse(
@@ -120,7 +120,7 @@ public class CallController {
     @Operation(
             summary = "Delete call record",
             description = "Permanently deletes a call record. Should only be used for cleanup.",
-            security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMIN"})
+            security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
             @ApiResponse(

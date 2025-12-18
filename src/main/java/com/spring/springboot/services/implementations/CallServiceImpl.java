@@ -10,10 +10,14 @@ import com.spring.springboot.models.User;
 import com.spring.springboot.repositories.CallRepository;
 import com.spring.springboot.repositories.UserRepository;
 import com.spring.springboot.services.interfaces.CallService;
+import com.spring.springboot.services.interfaces.NotificationService;
+import com.spring.springboot.services.interfaces.WebSocketNotificationService;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springdoc.api.OpenApiResourceNotFoundException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,10 +35,23 @@ public class CallServiceImpl implements CallService {
     private final UserRepository userRepository;
 
     private static final BigDecimal RATE_PER_SECOND = new BigDecimal("0.05");
+    private final WebSocketNotificationService notificationService;
+
+
 
     @Override
     @Transactional
     public Call createCall(CallRequestDTO request) {
+
+        Long currentUserId = getCurrentUserId();
+
+        if (!request.getCallerId().equals(currentUserId)) {
+            log.warn(
+                    "CALL_CREATE_DENIED userId={} requestedCallerId={}",
+                    currentUserId, request.getCallerId()
+            );
+            throw new AccessDeniedException("Cannot create a call on behalf of another user.");
+        }
 
         User caller = userRepository.findById(request.getCallerId())
                 .orElseThrow(() -> new OpenApiResourceNotFoundException("Caller not found"));
@@ -71,6 +88,9 @@ public class CallServiceImpl implements CallService {
 
         Call call = callRepository.findById(callId)
                 .orElseThrow(() -> new OpenApiResourceNotFoundException("Call not found"));
+
+        checkCallParticipant(call);
+
 
         CallStatus current = call.getCallStatus();
         CallStatus next = updateDTO.getStatus();
@@ -115,6 +135,10 @@ public class CallServiceImpl implements CallService {
         call.setCallStatus(next);
         call.setUpdatedAt(LocalDateTime.now());
 
+        Call savedCall = callRepository.save(call);
+
+        notificationService.notifyCallStatusChange(savedCall);
+
         return callRepository.save(call);
     }
 
@@ -154,12 +178,19 @@ public class CallServiceImpl implements CallService {
 
     @Override
     public Call findOne(Long id) {
-        return callRepository.findById(id)
+        Call call = callRepository.findById(id)
                 .orElseThrow(() -> new OpenApiResourceNotFoundException("Call not found"));
+        checkCallParticipant(call);
+        return call;
     }
 
     @Override
     public void delete(Long callId) {
+        Call call = callRepository.findById(callId)
+                .orElseThrow(() -> new OpenApiResourceNotFoundException("Call not found"));
+
+        checkCallParticipant(call);
+
         callRepository.deleteById(callId);
         log.info("CALL_DELETED callId={}", callId);
     }
@@ -176,5 +207,30 @@ public class CallServiceImpl implements CallService {
             case ACTIVE -> next == CallStatus.ENDED;
             default -> false;
         };
+    }
+
+    private Long getCurrentUserId() {
+        Object currentId = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
+        if (currentId instanceof Long id) {
+            return id;
+        }
+
+        throw new AccessDeniedException("User is not authenticated or ID could not be retrieved.");
+    }
+
+    private void checkCallParticipant(Call call) {
+        Long currentUserId = getCurrentUserId();
+
+        boolean isParticipant = call.getCaller().getId().equals(currentUserId) ||
+                call.getRecipient().getId().equals(currentUserId);
+
+        if (!isParticipant) {
+            log.warn(
+                    "CALL_ACCESS_DENIED callId={} userId={}",
+                    call.getId(), currentUserId
+            );
+            throw new AccessDeniedException("Access denied. User is not a participant.");
+        }
     }
 }

@@ -38,7 +38,7 @@ public class RatingController {
 
     @Operation(
             summary = "Create a new rating",
-            description = "Creates a new rating record for a user or service.",
+            description = "Creates a new rating record for a user or service. Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -69,7 +69,7 @@ public class RatingController {
 
     @Operation(
             summary = "List ratings (with filters)",
-            description = "Retrieves a paginated list of rating records, filterable by criteria like rating value, user ID, and date range.",
+            description = "Retrieves a paginated list of rating records, filterable by criteria like rating value, user ID, and date range. Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -109,7 +109,7 @@ public class RatingController {
 
     @Operation(
             summary = "Get rating by ID",
-            description = "Retrieves a specific rating record by its unique ID.",
+            description = "Retrieves a specific rating record by its unique ID. Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -140,7 +140,7 @@ public class RatingController {
 
     @Operation(
             summary = "Update an existing rating record",
-            description = "Updates the details of an existing rating. Reserved for administrative corrections.",
+            description = "Updates the details of an existing rating. Reserved for administrative corrections. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -177,7 +177,7 @@ public class RatingController {
 
     @Operation(
             summary = "Delete a rating record",
-            description = "Permanently deletes a rating record by ID. Reserved for administrative actions.",
+            description = "Permanently deletes a rating record by ID. Reserved for administrative actions. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {

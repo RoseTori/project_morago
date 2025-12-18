@@ -39,7 +39,7 @@ public class DebtorController {
 
     @Operation(
             summary = "Create a new debtor record",
-            description = "Creates a new record for a user who owes money to the platform. Requires the user ID.",
+            description = "Creates a new record for a user who owes money to the platform. Requires the user ID. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -72,7 +72,7 @@ public class DebtorController {
 
     @Operation(
             summary = "List all debtor records (with filters)",
-            description = "Retrieves a paginated list of debtors. Filtering by status, user ID, and date range is available.",
+            description = "Retrieves a paginated list of debtors. Filtering by status, user ID, and date range is available. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -108,7 +108,7 @@ public class DebtorController {
 
     @Operation(
             summary = "Get debtor record by ID",
-            description = "Retrieves a specific debtor record by its unique ID.",
+            description = "Retrieves a specific debtor record by its unique ID. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -140,7 +140,7 @@ public class DebtorController {
 
     @Operation(
             summary = "Update an existing debtor record",
-            description = "Replaces the entire debtor record with the new data.",
+            description = "Replaces the entire debtor record with the new data. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -174,7 +174,7 @@ public class DebtorController {
 
     @Operation(
             summary = "Partially update a debtor record",
-            description = "Applies a partial update (patch) to fields in the debtor record.",
+            description = "Applies a partial update (patch) to fields in the debtor record. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -205,7 +205,7 @@ public class DebtorController {
 
     @Operation(
             summary = "Delete a debtor record",
-            description = "Permanently deletes a debtor record by ID.",
+            description = "Permanently deletes a debtor record by ID. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {

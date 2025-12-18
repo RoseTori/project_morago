@@ -37,7 +37,7 @@ public class NotificationController {
 
     @Operation(
             summary = "Create a new notification",
-            description = "Creates a new system-level notification record.",
+            description = "Creates a new system-level notification record. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -68,7 +68,7 @@ public class NotificationController {
 
     @Operation(
             summary = "List notifications (with filters)",
-            description = "Retrieves a paginated list of notifications, filterable by status, user ID, and date range. The service layer should ensure non-admin users only see relevant notifications.",
+            description = "Retrieves a paginated list of notifications, filterable by status, user ID, and date range. The service layer should ensure non-admin users only see relevant notifications. Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -102,7 +102,7 @@ public class NotificationController {
 
     @Operation(
             summary = "Get notification by ID",
-            description = "Retrieves a specific notification record by its ID. (Service layer should enforce ownership)",
+            description = "Retrieves a specific notification record by its ID. (Service layer should enforce ownership). Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -133,7 +133,7 @@ public class NotificationController {
 
     @Operation(
             summary = "Update an existing notification record",
-            description = "Updates the details of an existing notification (e.g., changing text or status).",
+            description = "Updates the details of an existing notification (e.g., changing text or status). Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -170,7 +170,7 @@ public class NotificationController {
 
     @Operation(
             summary = "Delete a notification record",
-            description = "Permanently deletes a notification record by ID.",
+            description = "Permanently deletes a notification record by ID. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {

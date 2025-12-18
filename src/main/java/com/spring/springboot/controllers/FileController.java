@@ -34,7 +34,7 @@ public class FileController {
 
     @Operation(
             summary = "Upload a new file",
-            description = "Saves a new file record associated with a user or entity.",
+            description = "Saves a new file record associated with a user or entity. Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -63,7 +63,7 @@ public class FileController {
 
     @Operation(
             summary = "Upload a new file",
-            description = "Saves a new file record associated with a user or entity.",
+            description = "Saves a new file record associated with a user or entity. Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -91,7 +91,7 @@ public class FileController {
 
     @Operation(
             summary = "Get file by ID",
-            description = "Retrieves a specific file's metadata by its ID. (Service layer should enforce ownership)",
+            description = "Retrieves a specific file's metadata by its ID. (Service layer should enforce ownership). Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -122,7 +122,7 @@ public class FileController {
 
     @Operation(
             summary = "Update an existing file record",
-            description = "Updates the metadata of an existing file.",
+            description = "Updates the metadata of an existing file. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -154,7 +154,7 @@ public class FileController {
     }
     @Operation(
             summary = "Delete a file record",
-            description = "Deletes a file record permanently by ID.",
+            description = "Deletes a file record permanently by ID. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {

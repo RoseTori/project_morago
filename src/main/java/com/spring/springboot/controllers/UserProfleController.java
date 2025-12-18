@@ -36,7 +36,7 @@ public class UserProfleController {
 
     @Operation(
             summary = "Create a new client/general user profile",
-            description = "Creates a new profile associated with a specific user ID. Restricted to Administrators or the user themselves (if they have the CLIENT role).",
+            description = "Creates a new profile associated with a specific user ID. Restricted to Administrators or the user themselves (if they have the CLIENT role). Access: CLIENT, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -77,7 +77,7 @@ public class UserProfleController {
 
     @Operation(
             summary = "Get client/general user profile by ID",
-            description = "Retrieves a specific user profile by its ID (which is also the user's ID). Accessible to all authenticated users.",
+            description = "Retrieves a specific user profile by its ID (which is also the user's ID). Accessible to all authenticated users. Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -109,7 +109,7 @@ public class UserProfleController {
 
     @Operation(
             summary = "Update an existing client/general user profile",
-            description = "Updates the full details of an existing user profile. Restricted to the profile owner or an Administrator.",
+            description = "Updates the full details of an existing user profile. Restricted to the profile owner or an Administrator. Access: CLIENT, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -146,7 +146,7 @@ public class UserProfleController {
 
     @Operation(
             summary = "Delete a user profile",
-            description = "Permanently deletes a client/general user profile by ID. Restricted to Administrators.",
+            description = "Permanently deletes a client/general user profile by ID. Restricted to Administrators. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {

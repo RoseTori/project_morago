@@ -37,7 +37,7 @@ public class CategoryController {
     @Operation(
             summary = "Create a new category",
             description = "Adds a new category (e.g., 'Medical', 'Legal' to the system.",
-            security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMIN"})
+            security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
             @ApiResponse(
@@ -68,8 +68,8 @@ public class CategoryController {
 
     @Operation(
             summary = "List all categories",
-            description = "Returns a paginated list of all available categories.",
-            security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMIN"})
+            description = "Returns a paginated list of all available categories. Access: CLIENT, INTERPRETER, ADMINISTRATOR",
+            security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
             @ApiResponse(
@@ -92,7 +92,7 @@ public class CategoryController {
 
     @Operation(
             summary = "Get category by ID",
-            description = "Retrieves a specific category's details by its ID.",
+            description = "Retrieves a specific category's details by its ID. Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -123,7 +123,7 @@ public class CategoryController {
 
     @Operation(
             summary = "Update an existing category",
-            description = "Updates the details of an existing category.",
+            description = "Updates the details of an existing category. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -163,7 +163,7 @@ public class CategoryController {
 
     @Operation(
             summary = "Delete a category",
-            description = "Deletes a category permanently by ID.",
+            description = "Deletes a category permanently by ID. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
