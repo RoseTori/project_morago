@@ -26,6 +26,41 @@ public class OpenApiConfig {
     @Value("${app.api.server-url}")
     private String serverUrl;
 
+    private static final String WEBSOCKET_DOCS = """
+
+        ## Real-Time Communication (WebSockets/STOMP)
+
+        This section documents the required setup for real-time signaling and notifications. Clients must connect to the WebSocket endpoint and authenticate with the JWT token.
+
+        ### 1. Connection Details
+        * **Endpoint:** `/ws`
+        * **Protocol:** STOMP over WebSocket.
+        * **Authentication:** Requires JWT in handshake. 
+
+        ### 2. Subscription Destinations
+
+        | Purpose | Client Subscribe | Access | Payload |
+        | :--- | :--- | :--- | :--- |
+        | **Call Signaling** | `/user/queue/calls` | Caller/Recipient | `CallEventDTO` |
+        | **Transactions** | `/user/queue/transactions` | Authenticated User | `WsNotificationDTO` |
+        | **General Notifications** | `/user/queue/notifications` | Authenticated User | `WsNotificationDTO` |
+        | **Admin Events** | `/topic/admin/notifications` | Admin Only | `WsNotificationDTO` |
+
+        ### 3. Payload Structures
+
+        #### CallEventDTO (Call Signaling)
+        * **`callId` (Long):** Call identifier.
+        * **`status` (String):** New call status (e.g., `RINGING`, `ACTIVE`, `ENDED`).
+        * **`channelName` (String):** WebRTC channel token (sent when status is `ACTIVE`).
+        * **`role` (String):** Context for receiver (`CALLER_CALL_UPDATE` or `RECIPIENT_CALL_UPDATE`).
+
+        #### WsNotificationDTO (General Notifications)
+        * **`type` (String):** Notification category (e.g., `DEPOSIT_CONFIRMED`).
+        * **`title` (String):** Short message title.
+        * **`message` (String):** Full notification message.
+        * **`timestamp` (String):** Event time.
+        """;
+
     @Bean
     public OpenAPI openAPI() {
 

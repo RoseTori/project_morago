@@ -74,7 +74,7 @@ public class UserController {
 
     @Operation(
             summary = "List all users (with filters)",
-            description = "Retrieves a paginated list of all user records, filterable by role, registration date, etc. Restricted to Administrators.",
+            description = "Retrieves a paginated list of all user records, filterable by role, registration date, etc. Restricted to Administrators. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -115,7 +115,7 @@ public class UserController {
 
     @Operation(
             summary = "Get user by ID",
-            description = "Retrieves a specific user record by ID. Accessible by the user themselves or an Administrator.",
+            description = "Retrieves a specific user record by ID. Accessible by the user themselves or an Administrator. Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -146,7 +146,7 @@ public class UserController {
 
     @Operation(
             summary = "Update an existing user (full replacement)",
-            description = "Updates the full details of an existing user. Restricted to the user themselves or an Administrator.",
+            description = "Updates the full details of an existing user. Restricted to the user themselves or an Administrator. Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -184,7 +184,7 @@ public class UserController {
 
     @Operation(
             summary = "Delete a user",
-            description = "Permanently deletes a user account by ID. Restricted to Administrators.",
+            description = "Permanently deletes a user account by ID. Restricted to Administrators. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -215,7 +215,7 @@ public class UserController {
 
     @Operation(
             summary = "Link a translator profile to a user",
-            description = "Links an existing translator profile to a user account. Restricted to the user themselves or an Administrator.",
+            description = "Links an existing translator profile to a user account. Restricted to the user themselves or an Administrator. Access: INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -254,7 +254,7 @@ public class UserController {
 
     @Operation(
             summary = "Link a user profile to a user",
-            description = "Links an existing client/general user profile to a user account. Restricted to the user themselves or an Administrator.",
+            description = "Links an existing client/general user profile to a user account. Restricted to the user themselves or an Administrator. Access: CLIENT, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {

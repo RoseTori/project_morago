@@ -39,7 +39,7 @@ public class DepositController {
 
     @Operation(
             summary = "Initiate a new deposit",
-            description = "Creates a new deposit record. The actual fund transfer logic is handled by the service.",
+            description = "Creates a new deposit record. The actual fund transfer logic is handled by the service. Access: CLIENT, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -69,7 +69,7 @@ public class DepositController {
     }
     @Operation(
             summary = "List all deposit records (with filters)",
-            description = "Retrieves a paginated list of deposits. Filtering by status, user ID, and date range is available.",
+            description = "Retrieves a paginated list of deposits. Filtering by status, user ID, and date range is available. Access: CLIENT, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -105,7 +105,7 @@ public class DepositController {
 
     @Operation(
             summary = "Get deposit by ID",
-            description = "Retrieves a specific deposit record by its ID.",
+            description = "Retrieves a specific deposit record by its ID. Access: CLIENT, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -136,7 +136,7 @@ public class DepositController {
 
     @Operation(
             summary = "Update an existing deposit record",
-            description = "Updates the details of an existing deposit (e.g., status change).",
+            description = "Updates the details of an existing deposit (e.g., status change). Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -170,7 +170,7 @@ public class DepositController {
 
     @Operation(
             summary = "Delete a deposit record",
-            description = "Deletes a deposit record permanently by ID.",
+            description = "Deletes a deposit record permanently by ID. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {

@@ -35,7 +35,7 @@ public class ThemeController {
 
     @Operation(
             summary = "Create a new theme",
-            description = "Adds a new theme to the system. This is a management action.",
+            description = "Adds a new theme to the system. This is a management action. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -64,7 +64,7 @@ public class ThemeController {
 
     @Operation(
             summary = "List all themes",
-            description = "Retrieves a paginated list of all available themes.",
+            description = "Retrieves a paginated list of all available themes. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -87,7 +87,7 @@ public class ThemeController {
 
     @Operation(
             summary = "Get theme by ID",
-            description = "Retrieves a specific theme by its ID.",
+            description = "Retrieves a specific theme by its ID. Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -118,7 +118,7 @@ public class ThemeController {
 
     @Operation(
             summary = "Update an existing theme (full replacement)",
-            description = "Updates the full details of an existing theme. Administrative action.",
+            description = "Updates the full details of an existing theme. Administrative action. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -152,7 +152,7 @@ public class ThemeController {
 
     @Operation(
             summary = "Patch an existing theme (partial update)",
-            description = "Applies a partial update to an existing theme. Administrative action.",
+            description = "Applies a partial update to an existing theme. Administrative action. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -183,7 +183,7 @@ public class ThemeController {
 
     @Operation(
             summary = "Delete a theme",
-            description = "Permanently deletes a theme by ID. Administrative action.",
+            description = "Permanently deletes a theme by ID. Administrative action. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {

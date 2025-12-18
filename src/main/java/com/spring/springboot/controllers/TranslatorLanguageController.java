@@ -34,7 +34,7 @@ public class TranslatorLanguageController {
 
     @Operation(
             summary = "Create a new translator-language association",
-            description = "Associates a specific language with a translator (e.g., an interpreter adding a new language to their profile).",
+            description = "Associates a specific language with a translator (e.g., an interpreter adding a new language to their profile). Access: INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -66,7 +66,7 @@ public class TranslatorLanguageController {
 
     @Operation(
             summary = "List all translator-language associations",
-            description = "Retrieves a paginated list of all active translator-language associations.",
+            description = "Retrieves a paginated list of all active translator-language associations. Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -90,7 +90,7 @@ public class TranslatorLanguageController {
 
     @Operation(
             summary = "Get a specific translator-language association",
-            description = "Retrieves a single association by its composite key (Translator ID and Language ID).",
+            description = "Retrieves a single association by its composite key (Translator ID and Language ID). Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -128,7 +128,7 @@ public class TranslatorLanguageController {
 
     @Operation(
             summary = "Delete a translator-language association",
-            description = "Removes a specific language association from a translator's profile.",
+            description = "Removes a specific language association from a translator's profile. Access: INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {

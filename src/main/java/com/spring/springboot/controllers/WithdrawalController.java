@@ -38,7 +38,7 @@ public class WithdrawalController {
 
     @Operation(
             summary = "Create a new withdrawal request",
-            description = "Allows an Interpreter to submit a request to withdraw funds from their account.",
+            description = "Allows an Interpreter to submit a request to withdraw funds from their account. Access: INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -69,7 +69,7 @@ public class WithdrawalController {
 
     @Operation(
             summary = "List and filter withdrawal requests",
-            description = "Retrieves a paginated list of withdrawal requests, filterable by status and date.",
+            description = "Retrieves a paginated list of withdrawal requests, filterable by status and date. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -105,7 +105,7 @@ public class WithdrawalController {
 
     @Operation(
             summary = "Get withdrawal request by ID",
-            description = "Retrieves a specific withdrawal request. Restricted to the request owner or an Administrator.",
+            description = "Retrieves a specific withdrawal request. Restricted to the request owner or an Administrator. Access: INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -136,7 +136,7 @@ public class WithdrawalController {
 
     @Operation(
             summary = "Update an existing withdrawal request",
-            description = "Updates the details of an existing withdrawal (typically used by administrators to change status, etc.). Restricted to Administrators.",
+            description = "Updates the details of an existing withdrawal (typically used by administrators to change status, etc.). Restricted to Administrators. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -173,7 +173,7 @@ public class WithdrawalController {
 
     @Operation(
             summary = "Delete a withdrawal request",
-            description = "Permanently deletes a withdrawal request by ID. Restricted to Administrators.",
+            description = "Permanently deletes a withdrawal request by ID. Restricted to Administrators. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {

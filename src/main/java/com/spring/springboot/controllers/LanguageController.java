@@ -34,7 +34,7 @@ public class LanguageController {
 
     @Operation(
             summary = "Create a new language",
-            description = "Adds a new language to the system's available list (e.g., English, Spanish).",
+            description = "Adds a new language to the system's available list (e.g., English, Spanish). Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -63,7 +63,7 @@ public class LanguageController {
 
     @Operation(
             summary = "List all languages",
-            description = "Retrieves a paginated list of all supported languages.",
+            description = "Retrieves a paginated list of all supported languages. Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -87,7 +87,7 @@ public class LanguageController {
 
     @Operation(
             summary = "Get language by ID",
-            description = "Retrieves a specific language by its ID.",
+            description = "Retrieves a specific language by its ID. Access: CLIENT, INTERPRETER, ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_CLIENT", "ROLE_INTERPRETER", "ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -118,7 +118,7 @@ public class LanguageController {
 
     @Operation(
             summary = "Update an existing language",
-            description = "Updates the details of an existing language.",
+            description = "Updates the details of an existing language. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
@@ -154,7 +154,7 @@ public class LanguageController {
 
     @Operation(
             summary = "Delete a language",
-            description = "Permanently deletes a language by ID.",
+            description = "Permanently deletes a language by ID. Access: ADMINISTRATOR",
             security = @SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = {"ROLE_ADMINISTRATOR"})
     )
     @ApiResponses(value = {
