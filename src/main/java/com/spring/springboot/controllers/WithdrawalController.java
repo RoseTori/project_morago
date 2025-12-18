@@ -56,7 +56,7 @@ public class WithdrawalController {
                     description = "Forbidden. User must be an INTERPRETER or ADMINISTRATOR."
             )
     })
-    @PreAuthorize("hasAnyRole('INTERPRETER', 'ADMIN')")
+    @PreAuthorize("hasAnyRole('INTERPRETER', 'ADMINISTRATOR')")
     @PostMapping(path = "/")
     public ResponseEntity<WithdrawalResponseDTO> create(@RequestBody WithdrawalRequestDTO requestDTO) {
 

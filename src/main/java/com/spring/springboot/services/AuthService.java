@@ -11,6 +11,7 @@ import com.spring.springboot.models.User;
 import com.spring.springboot.repositories.UserRepository;
 import com.spring.springboot.services.interfaces.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -43,28 +44,24 @@ public class AuthService {
         // Email uniqueness
         userRepository.findByEmail(request.getEmail())
                 .ifPresent(u -> {
-                    throw new RuntimeException("Email already in use");
+                    throw new IllegalArgumentException("Email already in use");
                 });
 
         // Basic password rule
         if (request.getPassword() == null || request.getPassword().length() < 8) {
-            throw new RuntimeException("Password must be at least 8 characters");
+            throw new IllegalArgumentException("Password must be at least 8 characters");
         }
 
-        // Role handling: block ADMINISTRATOR, default to CLIENT
+        // Role handling
         Role requestedRole = Role.valueOf(request.getRole());
-        Role effectiveRole;
-
         if (requestedRole == Role.ADMINISTRATOR) {
-            throw new RuntimeException("Self-registration as ADMINISTRATOR is not allowed");
-        } else {
-            effectiveRole = Role.CLIENT;
+            throw new AccessDeniedException("Self-registration as ADMINISTRATOR is not allowed");
         }
 
         User user = User.builder()
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .role(effectiveRole)
+                .role(Role.CLIENT)
                 .isActive(true)
                 .isDebtor(false)
                 .balance(BigDecimal.valueOf(0.0))
